@@ -57,20 +57,20 @@ import Icon from '../components/ui/Icon.astro';
           <!-- Contact Form Placeholder -->
           <div class="bg-gray-50 rounded-xl p-6">
             <h3 class="font-semibold text-gray-900 mb-4">Kirim Pesan</h3>
-            <form class="space-y-4">
+            <form id="contact-form" class="space-y-4" data-whatsapp={CONTACT.phoneIntl}>
               <div>
                 <label for="name" class="block text-sm font-medium text-gray-700 mb-1">Nama</label>
-                <input type="text" id="name" class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 text-sm" />
+                <input type="text" id="name" required class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 text-sm" />
               </div>
               <div>
                 <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Email</label>
-                <input type="email" id="email" class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 text-sm" />
+                <input type="email" id="email" required class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 text-sm" />
               </div>
               <div>
                 <label for="message" class="block text-sm font-medium text-gray-700 mb-1">Pesan</label>
-                <textarea id="message" rows={4} class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 text-sm resize-none"></textarea>
+                <textarea id="message" rows={4} required class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 text-sm resize-none"></textarea>
               </div>
-              <button type="submit" class="w-full px-4 py-2.5 bg-primary text-white font-semibold rounded-lg hover:bg-primary-light transition-colors">
+              <button type="submit" class="w-full px-4 py-2.5 bg-primary text-white font-semibold rounded-lg hover:bg-primary-light transition-colors cursor-pointer">
                 Kirim Pesan
               </button>
             </form>
@@ -108,4 +108,31 @@ import Icon from '../components/ui/Icon.astro';
       </div>
     </div>
   </div>
+
+  <script>
+    const form = document.getElementById('contact-form') as HTMLFormElement | null;
+    form?.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const phone = form.dataset.whatsapp;
+      const nameInput = document.getElementById('name') as HTMLInputElement | null;
+      const emailInput = document.getElementById('email') as HTMLInputElement | null;
+      const messageInput = document.getElementById('message') as HTMLTextAreaElement | null;
+
+      if (!phone || !nameInput || !emailInput || !messageInput) return;
+
+      const name = nameInput.value.trim();
+      const email = emailInput.value.trim();
+      const message = messageInput.value.trim();
+
+      if (!name || !email || !message) return;
+
+      // Format WhatsApp message text
+      const text = `Halo Panti Sajadah,\n\nSaya ingin bertanya/menghubungi:\n*Nama:* ${name}\n*Email:* ${email}\n\n*Pesan:*\n${message}`;
+
+      // Redirect to WhatsApp web/app
+      const whatsappUrl = `https://wa.me/${phone}?text=${encodeURIComponent(text)}`;
+      window.open(whatsappUrl, '_blank');
+    });
+  </script>
 </BaseLayout>

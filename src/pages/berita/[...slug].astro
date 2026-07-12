@@ -1,0 +1,79 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import FormattedDate from '../../components/FormattedDate.astro';
+import Badge from '../../components/ui/Badge.astro';
+import Icon from '../../components/ui/Icon.astro';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('berita');
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+type Props = { post: CollectionEntry<'berita'> };
+
+const { post } = Astro.props;
+const { title, description, pubDate, updatedDate, heroImage, category, author } = post.data;
+const { Content } = await render(post);
+---
+
+<BaseLayout title={`${title} — Yayasan Panti Sajadah`} description={description} type="article" image={heroImage ? undefined : undefined}>
+  <article class="py-12 md:py-16">
+    <div class="container-custom">
+      <div class="max-w-3xl mx-auto">
+        {heroImage && (
+          <div class="w-full max-h-[400px] overflow-hidden rounded-xl mb-8">
+            <Image
+              width={1200}
+              height={600}
+              src={heroImage}
+              alt={title}
+              class="w-full h-full object-cover"
+            />
+          </div>
+        )}
+
+        <div class="mb-6">
+          <div class="flex items-center gap-3 mb-4">
+            <FormattedDate date={pubDate} />
+            {updatedDate && (
+              <span class="text-sm text-gray-500"> — Diperbarui pada <FormattedDate date={updatedDate} /></span>
+            )}
+          </div>
+          {category && <Badge variant="primary">{category}</Badge>}
+        </div>
+
+        <h1 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">{title}</h1>
+        <p class="text-lg text-gray-700 mb-8">{description}</p>
+
+        {author && (
+          <div class="flex items-center gap-3 mb-8 pb-8 border-b border-gray-200">
+            <div class="w-10 h-10 bg-primary rounded-full flex items-center justify-center text-white font-bold text-sm">
+              {author.charAt(0)}
+            </div>
+            <div>
+              <div class="font-medium text-gray-900 text-sm">{author}</div>
+              <div class="text-xs text-gray-500">Tim Media Panti Sajadah</div>
+            </div>
+          </div>
+        )}
+
+        <div class="prose max-w-none">
+          <Content />
+        </div>
+
+        <div class="mt-12 pt-8 border-t border-gray-200">
+          <a href="/berita" class="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:text-primary-light transition-colors">
+            <Icon name="arrow-right" size={16} class="rotate-180" />
+            Kembali ke Berita
+          </a>
+        </div>
+      </div>
+    </div>
+  </article>
+</BaseLayout>

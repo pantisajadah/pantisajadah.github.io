@@ -1,0 +1,33 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE_TITLE } from '../consts';
+---
+
+<BaseLayout title={`Kebijakan Privasi — ${SITE_TITLE}`} description="Kebijakan Privasi Yayasan Panti Sajadah.">
+  <div class="py-16 md:py-24 bg-gray-50">
+    <div class="container-custom max-w-3xl">
+      <div class="bg-white rounded-2xl p-8 md:p-12 shadow-sm border border-gray-100 animate-fade-in-up">
+        <h1 class="text-3xl font-bold text-gray-900 mb-6">Kebijakan Privasi</h1>
+        <div class="prose prose-primary max-w-none text-gray-700">
+          <p>Terakhir diperbarui: 12 Juli 2026</p>
+          <p>
+            Yayasan Sadaqah Jariyah Dambaan Ummah (Panti Sajadah) menghargai privasi Anda. Kebijakan ini menjelaskan bagaimana kami mengumpulkan, menggunakan, dan melindungi informasi pribadi Anda saat menggunakan layanan dan situs web kami.
+          </p>
+          <h3>1. Informasi yang Kami Kumpulkan</h3>
+          <p>Kami dapat mengumpulkan informasi identifikasi pribadi dari Anda dengan berbagai cara, termasuk, tetapi tidak terbatas pada, ketika Anda mengunjungi situs kami, mendaftar di situs, berlangganan nawala, mengisi formulir donasi, dan sehubungan dengan aktivitas, layanan, fitur, atau sumber daya lain yang kami sediakan.</p>
+          <h3>2. Bagaimana Kami Menggunakan Informasi</h3>
+          <p>Kami mungkin menggunakan informasi pribadi untuk:</p>
+          <ul>
+            <li>Memproses donasi dan memberikan laporan transaparansi kepada Anda.</li>
+            <li>Mengirimkan informasi berkala dan pembaruan program Yayasan.</li>
+            <li>Meningkatkan layanan kami berdasarkan masukan Anda.</li>
+          </ul>
+          <h3>3. Perlindungan Data</h3>
+          <p>Kami mengadopsi praktik pengumpulan, penyimpanan, dan pemrosesan data yang tepat serta langkah-langkah keamanan untuk melindungi dari akses, perubahan, pengungkapan, atau perusakan yang tidak sah atas informasi pribadi Anda, nama pengguna, kata sandi, informasi transaksi, dan data yang tersimpan di situs kami.</p>
+          <h3>4. Hubungi Kami</h3>
+          <p>Jika Anda memiliki pertanyaan tentang Kebijakan Privasi ini, praktik situs ini, atau transaksi Anda dengan situs ini, silakan hubungi kami melalui kontak yang tersedia.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</BaseLayout>

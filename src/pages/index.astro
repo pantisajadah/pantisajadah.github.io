@@ -17,10 +17,10 @@ import SectionHeader from '../components/ui/SectionHeader.astro';
           <Icon name="book" size={16} />
           <span>Yayasan Sadaqah Jariyah Dambaan Ummah</span>
         </div>
-        <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold mb-6 leading-tight">
+        <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold mb-6 leading-tight animate-fade-in-up">
           Mencetak Generasi Qur'ani, <span class="text-secondary">Mandiri Digital</span>
         </h1>
-        <p class="text-lg md:text-xl text-white/80 mb-8 max-w-2xl mx-auto">
+        <p class="text-lg md:text-xl text-white/80 mb-8 max-w-2xl mx-auto animate-fade-in-up" style="animation-delay: 0.1s">
           Mewujudkan masa depan cerah bagi yatim dhuafa melalui pendidikan Al-Qur'an dan keterampilan teknologi terkini.
         </p>
         <div class="flex flex-col sm:flex-row items-center justify-center gap-4 max-w-md mx-auto sm:max-w-none px-4">
@@ -43,10 +43,41 @@ import SectionHeader from '../components/ui/SectionHeader.astro';
     </div>
   </section>
 
-  <!-- Tentang Kami Ringkas -->
+  <!-- Kebutuhan Mendesak -->
   <section class="py-16 md:py-20 bg-white">
     <div class="container-custom">
-      <div class="max-w-3xl mx-auto text-center">
+      <div class="max-w-5xl mx-auto bg-gradient-to-br from-red-50 to-orange-50 rounded-2xl p-8 md:p-12 border border-red-100 shadow-sm animate-fade-in-up">
+        <div class="flex flex-col md:flex-row gap-8 items-center">
+          <div class="flex-1">
+            <div class="inline-flex items-center gap-2 px-3 py-1 bg-red-100 text-red-700 rounded-full text-xs font-bold mb-4">
+              <Icon name="heart" size={14} />
+              Kebutuhan Mendesak
+            </div>
+            <h2 class="text-2xl md:text-3xl font-bold text-gray-900 mb-4">Pembangunan Asrama Anak Yatim</h2>
+            <p class="text-gray-700 mb-6 text-sm md:text-base leading-relaxed">Saat ini kami sangat membutuhkan dana sebesar <strong class="text-primary-dark text-lg">Rp 300.000.000</strong> untuk membangun asrama yang layak bagi puluhan anak yatim dan dhuafa. Asrama ini akan menjadi tempat mereka menghafal Al-Qur'an dan belajar IT.</p>
+            <div class="w-full bg-red-200/50 rounded-full h-4 mb-2 overflow-hidden">
+              <div class="bg-red-500 h-4 rounded-full relative" style="width: 15%">
+                <div class="absolute inset-0 bg-white/20 w-full animate-pulse"></div>
+              </div>
+            </div>
+            <div class="flex justify-between text-sm text-gray-600 font-medium mb-8">
+              <span>Terkumpul: Rp 45.000.000</span>
+              <span>Kebutuhan: Rp 300.000.000</span>
+            </div>
+            <Button href={DONASI_URL} variant="primary" size="lg" class="shadow-md hover:shadow-lg w-full sm:w-auto">Bantu Bangun Asrama Sekarang</Button>
+          </div>
+          <div class="w-full md:w-2/5 aspect-[4/3] bg-gray-200 rounded-xl overflow-hidden relative shadow-md">
+            <img src="/blog-placeholder-1.jpg" alt="Ilustrasi Asrama" class="w-full h-full object-cover" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tentang Kami Ringkas -->
+  <section class="py-16 md:py-20 bg-gray-50">
+    <div class="container-custom">
+      <div class="max-w-3xl mx-auto text-center animate-fade-in-up">
         <SectionHeader
           title="Tentang Kami"
           subtitle="Yayasan Sadaqah Jariyah Dambaan Ummah adalah lembaga nirlaba yang berkedudukan di Bantul, DIY, dengan visi pemberdayaan umat melalui pengelolaan dana sosial yang transparan dan akuntabel."
@@ -62,13 +93,15 @@ import SectionHeader from '../components/ui/SectionHeader.astro';
   </section>
 
   <!-- Program Unggulan -->
-  <section class="py-16 md:py-20 bg-gray-50">
+  <section class="py-16 md:py-20 bg-white">
     <div class="container-custom">
-      <SectionHeader
-        title="Program Unggulan"
-        subtitle="Empat bidang utama yang menjadi fokus yayasan dalam memberikan dampak nyata bagi masyarakat."
-      />
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto">
+      <div class="animate-fade-in-up">
+        <SectionHeader
+          title="Program Unggulan"
+          subtitle="Empat bidang utama yang menjadi fokus yayasan dalam memberikan dampak nyata bagi masyarakat."
+        />
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto animate-fade-in-up" style="animation-delay: 0.1s">
         <Card>
           <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center mb-4">
             <Icon name="cpu" size={24} class="text-primary" />
@@ -111,6 +144,24 @@ import SectionHeader from '../components/ui/SectionHeader.astro';
     </div>
   </section>
 
+  <!-- Galeri Kegiatan -->
+  <section class="py-16 md:py-20 bg-gray-50">
+    <div class="container-custom">
+      <div class="animate-fade-in-up">
+        <SectionHeader
+          title="Galeri Kegiatan"
+          subtitle="Momen kebersamaan dan aktivitas positif anak-anak asuh Yayasan Panti Sajadah."
+        />
+      </div>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 animate-fade-in-up" style="animation-delay: 0.1s">
+        <img src="/blog-placeholder-1.jpg" alt="Kegiatan Tahfidz" class="w-full aspect-square object-cover rounded-xl shadow-sm hover:scale-105 transition-transform duration-300 cursor-pointer" />
+        <img src="/blog-placeholder-2.jpg" alt="Kegiatan IT" class="w-full aspect-square object-cover rounded-xl shadow-sm hover:scale-105 transition-transform duration-300 cursor-pointer" />
+        <img src="/blog-placeholder-3.jpg" alt="Kegiatan Karakter" class="w-full aspect-square object-cover rounded-xl shadow-sm hover:scale-105 transition-transform duration-300 cursor-pointer" />
+        <img src="/blog-placeholder-1.jpg" alt="Kegiatan Bersama" class="w-full aspect-square object-cover rounded-xl shadow-sm hover:scale-105 transition-transform duration-300 cursor-pointer" />
+      </div>
+    </div>
+  </section>
+
   <!-- Statistik Dampak -->
   <section class="py-16 md:py-20 bg-primary text-white">
     <div class="container-custom">
@@ -135,8 +186,43 @@ import SectionHeader from '../components/ui/SectionHeader.astro';
     </div>
   </section>
 
-  <!-- CTA Donasi -->
+  <!-- Apa Kata Mereka -->
   <section class="py-16 md:py-20 bg-white">
+    <div class="container-custom">
+      <div class="animate-fade-in-up">
+        <SectionHeader
+          title="Apa Kata Mereka"
+          subtitle="Testimoni dan dukungan dari para donatur serta mitra kebaikan."
+        />
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 animate-fade-in-up" style="animation-delay: 0.1s">
+        <Card class="bg-gray-50 border-none shadow-none">
+          <div class="flex items-center gap-1 text-secondary mb-4">
+            <Icon name="star" size={16} /><Icon name="star" size={16} /><Icon name="star" size={16} /><Icon name="star" size={16} /><Icon name="star" size={16} />
+          </div>
+          <p class="text-sm text-gray-700 italic mb-4">"Alhamdulillah, sangat bersyukur bisa ikut berkontribusi dalam program Pondok IT. Anak-anaknya semangat belajar dan pengelolaannya sangat transparan."</p>
+          <div class="font-bold text-gray-900 text-sm">- Bpk. Ahmad, Donatur</div>
+        </Card>
+        <Card class="bg-gray-50 border-none shadow-none">
+          <div class="flex items-center gap-1 text-secondary mb-4">
+            <Icon name="star" size={16} /><Icon name="star" size={16} /><Icon name="star" size={16} /><Icon name="star" size={16} /><Icon name="star" size={16} />
+          </div>
+          <p class="text-sm text-gray-700 italic mb-4">"Program tahfidznya luar biasa. Ustadz pembimbingnya telaten dan anak-anak tidak merasa terbebani saat menghafal. Semoga menjadi ladang amal jariyah."</p>
+          <div class="font-bold text-gray-900 text-sm">- Ibu Siti, Orang Tua Asuh</div>
+        </Card>
+        <Card class="bg-gray-50 border-none shadow-none">
+          <div class="flex items-center gap-1 text-secondary mb-4">
+            <Icon name="star" size={16} /><Icon name="star" size={16} /><Icon name="star" size={16} /><Icon name="star" size={16} /><Icon name="star" size={16} />
+          </div>
+          <p class="text-sm text-gray-700 italic mb-4">"Yayasan yang amanah. Laporan keuangan selalu update dan kegiatannya benar-benar memberdayakan anak yatim dhuafa."</p>
+          <div class="font-bold text-gray-900 text-sm">- Budi Setiawan, Relawan</div>
+        </Card>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Donasi -->
+  <section class="py-16 md:py-20 bg-gray-50">
     <div class="container-custom">
       <div class="relative overflow-hidden bg-gradient-to-br from-primary-dark via-primary to-primary-dark rounded-2xl p-8 md:p-12 text-center border border-white/10 shadow-xl">
         <!-- Subtle decorative ambient glows -->
