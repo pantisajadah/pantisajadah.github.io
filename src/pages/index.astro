@@ -4,7 +4,14 @@ import { SITE_TITLE, SITE_DESCRIPTION, DONASI_URL } from '../consts';
 import Icon from '../components/ui/Icon.astro';
 import Button from '../components/ui/Button.astro';
 import Card from '../components/ui/Card.astro';
+import Badge from '../components/ui/Badge.astro';
 import SectionHeader from '../components/ui/SectionHeader.astro';
+import FormattedDate from '../components/FormattedDate.astro';
+import { getCollection } from 'astro:content';
+
+const latestPosts = (await getCollection('berita'))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 3);
 ---
 
 <BaseLayout title={SITE_TITLE} description={SITE_DESCRIPTION}>
@@ -220,6 +227,49 @@ import SectionHeader from '../components/ui/SectionHeader.astro';
       </div>
     </div>
   </section>
+
+  <!-- Berita Terkini -->
+  {latestPosts.length > 0 && (
+    <section class="py-16 md:py-20 bg-gray-50">
+      <div class="container-custom">
+        <div class="animate-fade-in-up">
+          <SectionHeader
+            title="Berita Terkini"
+            subtitle="Kabar terbaru dari kegiatan dan program Yayasan Panti Sajadah."
+          />
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto animate-fade-in-up" style="animation-delay: 0.1s">
+          {latestPosts.map((post) => (
+            <a href={`/berita/${post.id}`} class="group">
+              <Card>
+                {post.data.heroImage && (
+                  <div class="aspect-video rounded-lg overflow-hidden mb-4 bg-gray-100">
+                    <img
+                      src={post.data.heroImage}
+                      alt={post.data.title}
+                      class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                    />
+                  </div>
+                )}
+                <div class="flex items-center gap-2 mb-2">
+                  <FormattedDate date={post.data.pubDate} />
+                  {post.data.category && <Badge variant="primary">{post.data.category}</Badge>}
+                </div>
+                <h3 class="text-lg font-bold text-gray-900 group-hover:text-primary transition-colors mb-2">{post.data.title}</h3>
+                <p class="text-sm text-gray-700 line-clamp-2">{post.data.description}</p>
+              </Card>
+            </a>
+          ))}
+        </div>
+        <div class="text-center mt-8 max-w-md mx-auto sm:max-w-none">
+          <Button href="/berita" variant="outline" size="md" class="w-full sm:w-auto hover:text-white">
+            Lihat Semua Berita
+            <Icon name="chevron-right" size={16} />
+          </Button>
+        </div>
+      </div>
+    </section>
+  )}
 
   <!-- CTA Donasi -->
   <section class="py-16 md:py-20 bg-gray-50">

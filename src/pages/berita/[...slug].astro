@@ -22,7 +22,7 @@ const { title, description, pubDate, updatedDate, heroImage, category, author } 
 const { Content } = await render(post);
 ---
 
-<BaseLayout title={`${title} — Yayasan Panti Sajadah`} description={description} type="article" image={heroImage ? undefined : undefined}>
+<BaseLayout title={`${title} — Yayasan Panti Sajadah`} description={description} type="article" image={heroImage ? heroImage.src : undefined}>
   <article class="py-12 md:py-16">
     <div class="container-custom">
       <div class="max-w-3xl mx-auto">
