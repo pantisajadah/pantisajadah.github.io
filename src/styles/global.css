@@ -2,26 +2,26 @@
 
 @theme {
   /* === Colors === */
-  --color-primary: #1B5E20;
-  --color-primary-light: #4CAF50;
-  --color-primary-dark: #0D3B12;
+  --color-primary: #15803D;
+  --color-primary-light: #16A34A;
+  --color-primary-dark: #14532D;
 
-  --color-secondary: #F9A825;
-  --color-secondary-light: #FFD54F;
-  --color-secondary-dark: #F57F17;
+  --color-secondary: #F59E0B;
+  --color-secondary-light: #FBBF24;
+  --color-secondary-dark: #B45309;
 
-  --color-gray-50: #FAFAFA;
-  --color-gray-100: #F5F5F5;
-  --color-gray-200: #EEEEEE;
-  --color-gray-300: #E0E0E0;
-  --color-gray-500: #9E9E9E;
-  --color-gray-700: #616161;
-  --color-gray-900: #212121;
+  --color-gray-50: #F8FAFC;
+  --color-gray-100: #F1F5F9;
+  --color-gray-200: #E2E8F0;
+  --color-gray-300: #CBD5E1;
+  --color-gray-500: #64748B;
+  --color-gray-700: #334155;
+  --color-gray-900: #0F172A;
 
-  --color-success: #2E7D32;
-  --color-error: #C62828;
-  --color-warning: #EF6C00;
-  --color-info: #1565C0;
+  --color-success: #16A34A;
+  --color-error: #DC2626;
+  --color-warning: #EA580C;
+  --color-info: #2563EB;
 
   /* === Font === */
   --font-heading: 'Plus Jakarta Sans', system-ui, sans-serif;
@@ -35,51 +35,57 @@
 }
 
 /* === Base Styles === */
-html {
-  scroll-behavior: smooth;
-}
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
 
-body {
-  font-family: var(--font-body);
-  color: var(--color-gray-900);
-  background: #ffffff;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
+  body {
+    font-family: var(--font-body);
+    color: var(--color-gray-900);
+    background: #ffffff;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
 
-/* === Typography === */
-h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-heading);
-  font-weight: 700;
-  line-height: 1.25;
-  color: var(--color-gray-900);
-}
+  /* === Typography === */
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--color-gray-900);
+  }
 
-h1 { font-size: 2.5rem; }
-h2 { font-size: 2rem; }
-h3 { font-size: 1.5rem; }
-h4 { font-size: 1.25rem; }
+  .text-white h1, .text-white h2, .text-white h3, .text-white h4, .text-white h5, .text-white h6 {
+    color: inherit;
+  }
 
-p {
-  line-height: 1.7;
-  color: var(--color-gray-700);
-}
+  h1 { font-size: 2.5rem; }
+  h2 { font-size: 2rem; }
+  h3 { font-size: 1.5rem; }
+  h4 { font-size: 1.25rem; }
 
-/* === Links === */
-a {
-  color: var(--color-primary);
-  text-decoration: none;
-  transition: color 0.2s ease;
-}
+  p {
+    line-height: 1.7;
+    color: var(--color-gray-700);
+  }
 
-a:hover {
-  color: var(--color-primary-light);
-}
+  /* === Links === */
+  a {
+    color: var(--color-primary);
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
 
-/* === Images === */
-img {
-  max-width: 100%;
-  height: auto;
+  a:hover {
+    color: var(--color-primary-light);
+  }
+
+  /* === Images === */
+  img {
+    max-width: 100%;
+    height: auto;
+  }
 }
 
 /* === Utility: Screen Reader Only === */

@@ -4,16 +4,17 @@ interface Props {
   subtitle?: string;
   centered?: boolean;
   class?: string;
+  light?: boolean;
 }
 
-const { title, subtitle, centered = true, class: className = '' } = Astro.props;
+const { title, subtitle, centered = true, light = false, class: className = '' } = Astro.props;
 ---
 
 <div class:list={[centered && 'text-center', 'mb-12', className]}>
-  <div class:list={[centered && 'mx-auto', 'w-12 h-1 bg-primary rounded-full mb-6']} />
-  <h2 class="text-3xl md:text-4xl font-bold text-gray-900">{title}</h2>
+  <div class:list={[centered && 'mx-auto', 'w-12 h-1 rounded-full mb-6', light ? 'bg-secondary' : 'bg-primary']} />
+  <h2 class:list={['text-3xl md:text-4xl font-bold', light ? 'text-white' : 'text-gray-900']}>{title}</h2>
   {subtitle && (
-    <p class="mt-4 text-lg text-gray-700 max-w-2xl mx-auto">{subtitle}</p>
+    <p class:list={['mt-4 text-lg max-w-2xl mx-auto', light ? 'text-white/80' : 'text-gray-700']}>{subtitle}</p>
   )}
   <slot />
 </div>

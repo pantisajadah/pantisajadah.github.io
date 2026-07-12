@@ -31,12 +31,12 @@ const posts = (await getCollection('berita')).sort(
                   </div>
                 )}
                 <div class="flex items-center gap-2 mb-2">
-                  <div class="text-xs text-gray-500">{post.data.pubDate.toLocaleDateString('id-ID', { year: 'numeric', month: 'long', day: 'numeric' })}</div>
+                  <div class="text-xs text-gray-600 font-medium">{post.data.pubDate.toLocaleDateString('id-ID', { year: 'numeric', month: 'long', day: 'numeric' })}</div>
                   {post.data.category && <Badge variant="primary">{post.data.category}</Badge>}
                 </div>
                 <h2 class="text-lg font-bold text-gray-900 group-hover:text-primary transition-colors mb-2">{post.data.title}</h2>
                 <p class="text-sm text-gray-700 line-clamp-2">{post.data.description}</p>
-                {post.data.author && <p class="text-xs text-gray-500 mt-2">Oleh {post.data.author}</p>}
+                {post.data.author && <p class="text-xs text-gray-600 mt-2">Oleh {post.data.author}</p>}
               </Card>
             </a>
           ))}

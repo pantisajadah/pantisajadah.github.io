@@ -59,35 +59,35 @@ const today = new Date();
       <div>
         <h3 class="font-semibold text-sm mb-4 text-white/90">Ikuti Kami</h3>
         <div class="flex gap-3 mb-6">
-          <a href={SOCIALS.instagram} target="_blank" rel="noopener noreferrer" class="w-9 h-9 bg-white/10 rounded-lg flex items-center justify-center hover:bg-white/20 transition-colors" aria-label="Instagram">
+          <a href={SOCIALS.instagram} target="_blank" rel="noopener noreferrer" class="w-9 h-9 bg-white/10 text-white rounded-lg flex items-center justify-center hover:bg-white/20 transition-colors" aria-label="Instagram">
             <Icon name="instagram" size={18} />
           </a>
-          <a href={SOCIALS.facebook} target="_blank" rel="noopener noreferrer" class="w-9 h-9 bg-white/10 rounded-lg flex items-center justify-center hover:bg-white/20 transition-colors" aria-label="Facebook">
+          <a href={SOCIALS.facebook} target="_blank" rel="noopener noreferrer" class="w-9 h-9 bg-white/10 text-white rounded-lg flex items-center justify-center hover:bg-white/20 transition-colors" aria-label="Facebook">
             <Icon name="facebook" size={18} />
           </a>
-          <a href={SOCIALS.youtube} target="_blank" rel="noopener noreferrer" class="w-9 h-9 bg-white/10 rounded-lg flex items-center justify-center hover:bg-white/20 transition-colors" aria-label="YouTube">
+          <a href={SOCIALS.youtube} target="_blank" rel="noopener noreferrer" class="w-9 h-9 bg-white/10 text-white rounded-lg flex items-center justify-center hover:bg-white/20 transition-colors" aria-label="YouTube">
             <Icon name="youtube" size={18} />
           </a>
-          <a href={SOCIALS.tiktok} target="_blank" rel="noopener noreferrer" class="w-9 h-9 bg-white/10 rounded-lg flex items-center justify-center hover:bg-white/20 transition-colors" aria-label="TikTok">
+          <a href={SOCIALS.tiktok} target="_blank" rel="noopener noreferrer" class="w-9 h-9 bg-white/10 text-white rounded-lg flex items-center justify-center hover:bg-white/20 transition-colors" aria-label="TikTok">
             <Icon name="tiktok" size={18} />
           </a>
         </div>
-        <div class="text-xs text-white/50 space-y-1">
-          <p>Akta Pendirian {LEGAL.akta}</p>
-          <p>SK Kemenkumham {LEGAL.sk}</p>
+        <div class="text-xs space-y-1">
+          <p class="text-slate-300">Akta Pendirian {LEGAL.akta}</p>
+          <p class="text-slate-300">SK Kemenkumham {LEGAL.sk}</p>
         </div>
       </div>
     </div>
 
     <!-- Bottom Bar -->
     <div class="mt-12 pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-4">
-      <p class="text-xs text-white/50">
+      <p class="text-xs text-slate-400">
         &copy; {today.getFullYear()} {SITE_TITLE}. Hak cipta dilindungi.
       </p>
       <div class="flex gap-4">
-        <a href="/kebijakan-privasi" class="text-xs text-white/50 hover:text-white/80 transition-colors">Kebijakan Privasi</a>
-        <a href="/syarat-ketentuan" class="text-xs text-white/50 hover:text-white/80 transition-colors">Syarat & Ketentuan</a>
-        <a href="/faq" class="text-xs text-white/50 hover:text-white/80 transition-colors">FAQ</a>
+        <a href="/kebijakan-privasi" class="text-xs text-slate-400 hover:text-white transition-colors">Kebijakan Privasi</a>
+        <a href="/syarat-ketentuan" class="text-xs text-slate-400 hover:text-white transition-colors">Syarat & Ketentuan</a>
+        <a href="/faq" class="text-xs text-slate-400 hover:text-white transition-colors">FAQ</a>
       </div>
     </div>
   </div>

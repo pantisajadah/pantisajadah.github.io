@@ -14,13 +14,14 @@ import Badge from '../components/ui/Badge.astro';
 >
 
   <!-- Hero -->
-  <section class="bg-secondary py-16 md:py-20">
-    <div class="container-custom text-center">
-      <Icon name="heart" size={48} class="text-primary-dark mx-auto mb-4" />
-      <h1 class="text-3xl md:text-4xl lg:text-5xl font-extrabold text-primary-dark mb-4">
+  <section class="relative bg-primary-dark text-white py-16 md:py-20 overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-br from-primary-dark via-primary to-primary-dark opacity-95"></div>
+    <div class="relative container-custom text-center z-10">
+      <Icon name="heart" size={48} class="text-secondary mx-auto mb-4" />
+      <h1 class="text-3xl md:text-4xl lg:text-5xl font-extrabold mb-4">
         Donasi
       </h1>
-      <p class="text-primary-dark/70 max-w-2xl mx-auto text-lg">
+      <p class="text-emerald-100/90 max-w-2xl mx-auto text-lg leading-relaxed">
         Setiap donasi Anda adalah amanah yang akan kami kelola dengan transparan dan akuntabel untuk kesejahteraan anak-anak asuh.
       </p>
     </div>
@@ -100,7 +101,7 @@ import Badge from '../components/ui/Badge.astro';
               Transfer ke rekening resmi Yayasan Sadaqah Jariyah Dambaan Ummah:
             </p>
             <div class="bg-gray-50 rounded-lg p-4">
-              <p class="text-sm text-gray-500">Konfirmasi rekening akan segera tersedia.</p>
+              <p class="text-sm text-gray-600 font-medium">Konfirmasi rekening akan segera tersedia.</p>
             </div>
           </div>
 
@@ -138,7 +139,7 @@ import Badge from '../components/ui/Badge.astro';
               href={CONTACT.whatsapp}
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex items-center gap-2 px-5 py-2.5 bg-green-500 text-white font-semibold rounded-lg hover:bg-green-600 transition-colors text-sm"
+              class="inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-green-500 text-white font-bold rounded-lg hover:bg-green-600 transition-colors text-sm w-full sm:w-auto"
             >
               <Icon name="whatsapp" size={16} />
               Hubungi via WhatsApp
@@ -181,8 +182,8 @@ import Badge from '../components/ui/Badge.astro';
           </div>
         </div>
 
-        <div class="text-center mt-8">
-          <Button href="/transparansi" variant="outline" size="md">
+        <div class="text-center mt-8 max-w-md mx-auto sm:max-w-none px-4">
+          <Button href="/transparansi" variant="outline" size="md" class="w-full sm:w-auto">
             Lihat Laporan Transparansi
             <Icon name="external-link" size={16} />
           </Button>

@@ -19,6 +19,7 @@ export const CONTACT = {
   email: 'info@sajadah.or.id',
   address: 'Karanggayam, Bantulkarang, Ringinharjo, Bantul, DIY 55712',
   whatsapp: 'https://wa.me/6283146452122',
+  maps: 'https://maps.app.goo.gl/tpm65Epe52MBSacA6',
 } as const;
 
 export const SOCIALS = {

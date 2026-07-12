@@ -23,12 +23,12 @@ import SectionHeader from '../components/ui/SectionHeader.astro';
         <p class="text-lg md:text-xl text-white/80 mb-8 max-w-2xl mx-auto">
           Mewujudkan masa depan cerah bagi yatim dhuafa melalui pendidikan Al-Qur'an dan keterampilan teknologi terkini.
         </p>
-        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-          <Button href={DONASI_URL} variant="secondary" size="lg">
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4 max-w-md mx-auto sm:max-w-none px-4">
+          <Button href={DONASI_URL} variant="secondary" size="lg" class="w-full sm:w-auto">
             <Icon name="heart" size={18} />
             Donasi Sekarang
           </Button>
-          <Button href="/program" variant="outline" size="lg" class="border-white text-white hover:bg-white hover:text-primary">
+          <Button href="/program" variant="outline" size="lg" class="w-full sm:w-auto border-white text-white hover:bg-white hover:text-primary-dark">
             Lihat Program Kami
             <Icon name="chevron-right" size={18} />
           </Button>
@@ -51,10 +51,12 @@ import SectionHeader from '../components/ui/SectionHeader.astro';
           title="Tentang Kami"
           subtitle="Yayasan Sadaqah Jariyah Dambaan Ummah adalah lembaga nirlaba yang berkedudukan di Bantul, DIY, dengan visi pemberdayaan umat melalui pengelolaan dana sosial yang transparan dan akuntabel."
         />
-        <Button href="/tentang" variant="outline" size="md">
-          Pelajari Lebih Lanjut
-          <Icon name="chevron-right" size={16} />
-        </Button>
+        <div class="max-w-md mx-auto sm:max-w-none">
+          <Button href="/tentang" variant="outline" size="md" class="w-full sm:w-auto">
+            Pelajari Lebih Lanjut
+            <Icon name="chevron-right" size={16} />
+          </Button>
+        </div>
       </div>
     </div>
   </section>
@@ -115,19 +117,19 @@ import SectionHeader from '../components/ui/SectionHeader.astro';
       <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
         <div>
           <div class="text-3xl md:text-4xl font-extrabold mb-1">2025</div>
-          <div class="text-sm text-white/70">Tahun Berdiri</div>
+          <div class="text-sm text-emerald-100">Tahun Berdiri</div>
         </div>
         <div>
           <div class="text-3xl md:text-4xl font-extrabold mb-1">4</div>
-          <div class="text-sm text-white/70">Program Utama</div>
+          <div class="text-sm text-emerald-100">Program Utama</div>
         </div>
         <div>
           <div class="text-3xl md:text-4xl font-extrabold mb-1">3</div>
-          <div class="text-sm text-white/70">Bidang Misi</div>
+          <div class="text-sm text-emerald-100">Bidang Misi</div>
         </div>
         <div>
           <div class="text-3xl md:text-4xl font-extrabold mb-1">100%</div>
-          <div class="text-sm text-white/70">Transparan</div>
+          <div class="text-sm text-emerald-100">Transparan</div>
         </div>
       </div>
     </div>
@@ -136,20 +138,27 @@ import SectionHeader from '../components/ui/SectionHeader.astro';
   <!-- CTA Donasi -->
   <section class="py-16 md:py-20 bg-white">
     <div class="container-custom">
-      <div class="bg-gradient-to-br from-secondary/20 to-secondary/5 rounded-2xl p-8 md:p-12 text-center border border-secondary/30">
-        <SectionHeader
-          title="Dukung Mereka"
-          subtitle="Setiap donasi Anda adalah investasi untuk masa depan generasi Qur'ani yang mandiri dan berkompeten."
-        />
-        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-          <Button href={DONASI_URL} variant="secondary" size="lg">
-            <Icon name="heart" size={18} />
-            Donasi Sekarang
-          </Button>
-          <Button href="/transparansi" variant="ghost" size="lg">
-            Lihat Laporan Keuangan
-            <Icon name="external-link" size={16} />
-          </Button>
+      <div class="relative overflow-hidden bg-gradient-to-br from-primary-dark via-primary to-primary-dark rounded-2xl p-8 md:p-12 text-center border border-white/10 shadow-xl">
+        <!-- Subtle decorative ambient glows -->
+        <div class="absolute -top-24 -left-24 w-48 h-48 bg-secondary/10 rounded-full blur-3xl"></div>
+        <div class="absolute -bottom-24 -right-24 w-48 h-48 bg-primary-light/15 rounded-full blur-3xl"></div>
+
+        <div class="relative z-10 max-w-3xl mx-auto">
+          <SectionHeader
+            title="Dukung Mereka"
+            subtitle="Setiap donasi Anda adalah investasi untuk masa depan generasi Qur'ani yang mandiri dan berkompeten."
+            light={true}
+          />
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-4 max-w-md mx-auto sm:max-w-none">
+            <Button href={DONASI_URL} variant="secondary" size="lg" class="w-full sm:w-auto">
+               <Icon name="heart" size={18} />
+               Donasi Sekarang
+            </Button>
+            <Button href="/transparansi" variant="outline" size="lg" class="w-full sm:w-auto border-white text-white hover:bg-white hover:text-primary-dark">
+              Lihat Laporan Keuangan
+              <Icon name="external-link" size={16} />
+            </Button>
+          </div>
         </div>
       </div>
     </div>

@@ -34,13 +34,13 @@ const { Content } = await render(post);
     <div class="prose px-4 py-8 md:py-12">
       <div class="text-center mb-8">
         <div class="flex items-center justify-center gap-2 mb-2">
-          <div class="text-sm text-gray-500">
+          <div class="text-sm text-gray-600 font-medium">
             <FormattedDate date={post.data.pubDate} />
           </div>
           {post.data.category && <Badge variant="primary">{post.data.category}</Badge>}
         </div>
         <h1 class="text-3xl md:text-4xl font-bold text-gray-900">{post.data.title}</h1>
-        {post.data.author && <p class="text-sm text-gray-500 mt-2">Oleh {post.data.author}</p>}
+        {post.data.author && <p class="text-sm text-gray-600 font-medium mt-2">Oleh {post.data.author}</p>}
         <hr class="mt-6" />
       </div>
       <Content />

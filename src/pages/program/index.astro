@@ -106,12 +106,14 @@ import Button from '../../components/ui/Button.astro';
 
   <!-- CTA -->
   <section class="py-16 md:py-20 bg-gray-50">
-    <div class="container-custom text-center">
+    <div class="container-custom text-center px-4">
       <p class="text-lg text-gray-700 mb-6">Tertarik untuk mendukung program-program kami?</p>
-      <Button href="/donasi" variant="secondary" size="lg">
-        <Icon name="heart" size={18} />
-        Donasi Sekarang
-      </Button>
+      <div class="max-w-md mx-auto sm:max-w-none">
+        <Button href="/donasi" variant="secondary" size="lg" class="w-full sm:w-auto">
+          <Icon name="heart" size={18} />
+          Donasi Sekarang
+        </Button>
+      </div>
     </div>
   </section>
 </BaseLayout>
