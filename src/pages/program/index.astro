@@ -1,0 +1,117 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SectionHeader from '../../components/ui/SectionHeader.astro';
+import Card from '../../components/ui/Card.astro';
+import Icon from '../../components/ui/Icon.astro';
+import Button from '../../components/ui/Button.astro';
+---
+
+<BaseLayout
+  title="Program Kami — Yayasan Panti Sajadah"
+  description="Program pendidikan, kesehatan, keagamaan, dan kemanusiaan Yayasan Panti Sajadah untuk pemberdayaan anak asuh."
+>
+
+  <!-- Hero -->
+  <section class="bg-primary-dark text-white py-16 md:py-20">
+    <div class="container-custom text-center">
+      <h1 class="text-3xl md:text-4xl lg:text-5xl font-extrabold mb-4">Program Kami</h1>
+      <p class="text-white/70 max-w-2xl mx-auto text-lg">
+        Empat bidang utama yang menjadi fokus yayasan dalam memberikan dampak nyata bagi masyarakat dan anak asuh.
+      </p>
+    </div>
+  </section>
+
+  <!-- Program Ringasan -->
+  <section class="py-16 md:py-20 bg-white">
+    <div class="container-custom">
+      <div class="max-w-5xl mx-auto">
+        <SectionHeader
+          title="Empat Pilar Misi"
+          subtitle="Setiap program dirancang untuk memberikan dampak berkelanjutan bagi anak asuh dan masyarakat sekitar."
+        />
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Pendidikan -->
+          <Card>
+            <div class="flex items-start gap-4">
+              <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center shrink-0">
+                <Icon name="book" size={24} class="text-primary" />
+              </div>
+              <div>
+                <h3 class="text-lg font-bold text-gray-900 mb-2">Pendidikan</h3>
+                <p class="text-sm text-gray-700 mb-3">
+                  Menyelenggarakan lembaga pendidikan formal dan non-formal, beasiswa, dan pemberdayaan akademis anak asuh.
+                </p>
+                <a href="/program/pondok-it" class="inline-flex items-center gap-1 text-sm font-semibold text-primary hover:text-primary-light transition-colors">
+                  Pondok IT/Digital <Icon name="chevron-right" size={14} />
+                </a>
+              </div>
+            </div>
+          </Card>
+
+          <!-- Kesehatan -->
+          <Card>
+            <div class="flex items-start gap-4">
+              <div class="w-12 h-12 bg-success/10 rounded-xl flex items-center justify-center shrink-0">
+                <Icon name="heart" size={24} class="text-success" />
+              </div>
+              <div>
+                <h3 class="text-lg font-bold text-gray-900 mb-2">Kesehatan</h3>
+                <p class="text-sm text-gray-700">
+                  Menyediakan layanan kesehatan, poliklinik, dan perhatian terhadap gizi anak-anak asuh agar tumbuh sehat dan optimal.
+                </p>
+              </div>
+            </div>
+          </Card>
+
+          <!-- Keagamaan -->
+          <Card>
+            <div class="flex items-start gap-4">
+              <div class="w-12 h-12 bg-secondary/20 rounded-xl flex items-center justify-center shrink-0">
+                <Icon name="book" size={24} class="text-secondary-dark" />
+              </div>
+              <div>
+                <h3 class="text-lg font-bold text-gray-900 mb-2">Keagamaan</h3>
+                <p class="text-sm text-gray-700 mb-3">
+                  Mendirikan sarana ibadah, menyelenggarakan pesantren, dan menyalurkan zakat, infak, dan sedekah (ZIS).
+                </p>
+                <a href="/program/tahfidz" class="inline-flex items-center gap-1 text-sm font-semibold text-primary hover:text-primary-light transition-colors">
+                  Tahfidz Al-Qur'an <Icon name="chevron-right" size={14} />
+                </a>
+              </div>
+            </div>
+          </Card>
+
+          <!-- Kemanusiaan -->
+          <Card>
+            <div class="flex items-start gap-4">
+              <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center shrink-0">
+                <Icon name="hand-heart" size={24} class="text-primary" />
+              </div>
+              <div>
+                <h3 class="text-lg font-bold text-gray-900 mb-2">Kemanusiaan</h3>
+                <p class="text-sm text-gray-700 mb-3">
+                  Memberikan bantuan kepada korban bencana, fakir miskin, dan mendirikan rumah singgah serta pemberdayaan yatim.
+                </p>
+                <a href="/program/karakter" class="inline-flex items-center gap-1 text-sm font-semibold text-primary hover:text-primary-light transition-colors">
+                  Pembinaan Karakter <Icon name="chevron-right" size={14} />
+                </a>
+              </div>
+            </div>
+          </Card>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="py-16 md:py-20 bg-gray-50">
+    <div class="container-custom text-center">
+      <p class="text-lg text-gray-700 mb-6">Tertarik untuk mendukung program-program kami?</p>
+      <Button href="/donasi" variant="secondary" size="lg">
+        <Icon name="heart" size={18} />
+        Donasi Sekarang
+      </Button>
+    </div>
+  </section>
+</BaseLayout>

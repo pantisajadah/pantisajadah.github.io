@@ -1,0 +1,326 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE_TITLE, LEGAL, CONTACT } from '../consts';
+import SectionHeader from '../components/ui/SectionHeader.astro';
+import Icon from '../components/ui/Icon.astro';
+import Badge from '../components/ui/Badge.astro';
+---
+
+<BaseLayout
+  title={`Tentang Kami — Yayasan Panti Sajadah`}
+  description="Profil, visi misi, legalitas, dan struktur organisasi Yayasan Sadaqah Jariyah Dambaan Ummah — Panti Asuhan Sajadah di Bantul, DIY."
+>
+
+  <!-- Hero -->
+  <section class="bg-primary-dark text-white py-16 md:py-20">
+    <div class="container-custom text-center">
+      <Badge variant="secondary" class="mb-4">Tentang Kami</Badge>
+      <h1 class="text-3xl md:text-4xl lg:text-5xl font-extrabold mb-4">
+        Yayasan Sadaqah Jariyah<br />Dambaan Ummah
+      </h1>
+      <p class="text-white/70 max-w-2xl mx-auto text-lg">
+        Lembaga nirlaba yang berkedudukan di Kabupaten Bantul, Provinsi Daerah Istimewa Yogyakarta, dengan visi pemberdayaan umat melalui pengelolaan dana sosial yang transparan dan akuntabel.
+      </p>
+    </div>
+  </section>
+
+  <!-- Sejarah & Profil -->
+  <section class="py-16 md:py-20 bg-white">
+    <div class="container-custom">
+      <div class="max-w-4xl mx-auto">
+        <SectionHeader title="Sejarah Pendirian" subtitle="Perjalanan dimulainya Yayasan Sadaqah Jariyah Dambaan Ummah dalam mewujudkan kepedulian sosial dan kemanusiaan." />
+
+        <div class="prose max-w-none">
+          <p>
+            Yayasan Sadaqah Jariyah Dambaan Ummah adalah sebuah entitas nirlaba yang didirikan dengan tujuan mulia untuk berkontribusi pada kesejahteraan sosial, keagamaan, dan kemanusiaan di Indonesia. Berkedudukan di Kabupaten Bantul, Provinsi Daerah Istimewa Yogyakarta, yayasan ini mengelola berbagai program, salah satunya adalah <strong>Panti Asuhan Sajadah</strong> yang menjadi fokus utama dalam memberikan perlindungan dan pendidikan bagi anak-anak yang membutuhkan.
+          </p>
+          <p>
+            Dengan visi pemberdayaan umat melalui pengelolaan dana sosial yang transparan dan akuntabel, yayasan ini berkomitmen untuk menciptakan dampak positif yang berkelanjutan bagi masyarakat. Yayasan ini secara resmi didirikan berdasarkan <strong>Akta Pendirian Nomor 01</strong>, yang dibuat di hadapan Notaris Fadhli Ilhami Utama, S.H., M.Kn., berkedudukan di Gunungkidul, pada tanggal <strong>06 Februari 2025</strong>.
+          </p>
+          <p>
+            Kekayaan awal yayasan yang dipisahkan dari kekayaan pendiri adalah sebesar <strong>Rp10.000.000,00 (Sepuluh Juta Rupiah)</strong>. Yayasan didirikan untuk jangka waktu tidak terbatas, menegaskan komitmen jangka panjang terhadap misi sosialnya.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Visi & Misi -->
+  <section class="py-16 md:py-20 bg-gray-50">
+    <div class="container-custom">
+      <div class="max-w-4xl mx-auto">
+        <SectionHeader title="Visi & Misi" subtitle="North Star yang membimbing setiap langkah yayasan." />
+
+        <!-- Visi -->
+        <div class="bg-white rounded-xl p-8 mb-8 border border-gray-200">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center">
+              <Icon name="globe" size={20} class="text-primary" />
+            </div>
+            <h3 class="text-xl font-bold text-gray-900">Visi</h3>
+          </div>
+          <p class="text-lg text-gray-700 leading-relaxed">
+            Mencetak <strong>"Technopreneur Qur'ani"</strong> — mengintegrasikan nilai-nilai spiritual Al-Qur'an dengan keunggulan kompetitif di bidang teknologi informasi. Anak asuh dididik bukan hanya untuk menerima bantuan, tetapi untuk menjadi individu mandiri yang kelak mampu memberikan bantuan (muzakki).
+          </p>
+        </div>
+
+        <!-- Misi -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="bg-white rounded-xl p-6 border border-gray-200">
+            <div class="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center mb-4">
+              <Icon name="users" size={20} class="text-primary" />
+            </div>
+            <h4 class="font-bold text-gray-900 mb-2">Bidang Sosial</h4>
+            <ul class="text-sm text-gray-700 space-y-1">
+              <li>• Pendidikan formal & non-formal</li>
+              <li>• Panti asuhan & panti wreda</li>
+              <li>• Layanan kesehatan</li>
+              <li>• Pembinaan olahraga & penelitian</li>
+            </ul>
+          </div>
+
+          <div class="bg-white rounded-xl p-6 border border-gray-200">
+            <div class="w-10 h-10 bg-secondary/20 rounded-lg flex items-center justify-center mb-4">
+              <Icon name="book" size={20} class="text-secondary-dark" />
+            </div>
+            <h4 class="font-bold text-gray-900 mb-2">Bidang Keagamaan</h4>
+            <ul class="text-sm text-gray-700 space-y-1">
+              <li>• Sarana ibadah</li>
+              <li>• Pondok pesantren & madrasah</li>
+              <li>• Penyaluran ZIS</li>
+              <li>• Syiar keagamaan</li>
+            </ul>
+          </div>
+
+          <div class="bg-white rounded-xl p-6 border border-gray-200">
+            <div class="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center mb-4">
+              <Icon name="heart" size={20} class="text-primary" />
+            </div>
+            <h4 class="font-bold text-gray-900 mb-2">Bidang Kemanusiaan</h4>
+            <ul class="text-sm text-gray-700 space-y-1">
+              <li>• Bantuan bencana alam</li>
+              <li>• Bantuan fakir miskin</li>
+              <li>• Rumah singgah & rumah duka</li>
+              <li>• Pelestarian lingkungan</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Legalitas -->
+  <section class="py-16 md:py-20 bg-white">
+    <div class="container-custom">
+      <div class="max-w-4xl mx-auto">
+        <SectionHeader title="Legalitas" subtitle="Landasan hukum yang menjamin keabsahan dan akuntabilitas yayasan." />
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Akta Pendirian -->
+          <div class="bg-gray-50 rounded-xl p-6 border border-gray-200">
+            <div class="flex items-center gap-3 mb-4">
+              <div class="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center">
+                <Icon name="newspaper" size={20} class="text-primary" />
+              </div>
+              <h3 class="font-bold text-gray-900">Akta Pendirian</h3>
+            </div>
+            <dl class="space-y-2 text-sm">
+              <div class="flex justify-between">
+                <dt class="text-gray-500">Nomor</dt>
+                <dd class="font-medium text-gray-900">01</dd>
+              </div>
+              <div class="flex justify-between">
+                <dt class="text-gray-500">Tanggal</dt>
+                <dd class="font-medium text-gray-900">06 Februari 2025</dd>
+              </div>
+              <div class="flex justify-between">
+                <dt class="text-gray-500">Notaris</dt>
+                <dd class="font-medium text-gray-900 text-right">Fadhli Ilhami Utama, S.H., M.Kn.</dd>
+              </div>
+              <div class="flex justify-between">
+                <dt class="text-gray-500">Lokasi</dt>
+                <dd class="font-medium text-gray-900">Gunungkidul</dd>
+              </div>
+              <div class="flex justify-between">
+                <dt class="text-gray-500">Modal Awal</dt>
+                <dd class="font-medium text-gray-900">Rp10.000.000</dd>
+              </div>
+            </dl>
+          </div>
+
+          <!-- SK Kemenkumham -->
+          <div class="bg-gray-50 rounded-xl p-6 border border-gray-200">
+            <div class="flex items-center gap-3 mb-4">
+              <div class="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center">
+                <Icon name="check" size={20} class="text-primary" />
+              </div>
+              <h3 class="font-bold text-gray-900">SK Kemenkumham RI</h3>
+            </div>
+            <dl class="space-y-2 text-sm">
+              <div class="flex justify-between">
+                <dt class="text-gray-500">Nomor SK</dt>
+                <dd class="font-medium text-gray-900 text-right text-xs">AHU-0001844.AH.01.04.Tahun 2025</dd>
+              </div>
+              <div class="flex justify-between">
+                <dt class="text-gray-500">Tanggal</dt>
+                <dd class="font-medium text-gray-900">07 Februari 2025</dd>
+              </div>
+              <div class="flex justify-between">
+                <dt class="text-gray-500">Berita Negara</dt>
+                <dd class="font-medium text-gray-900">No. 011</dd>
+              </div>
+              <div class="flex justify-between">
+                <dt class="text-gray-500">Tambahan BN</dt>
+                <dd class="font-medium text-gray-900">No. 000275</dd>
+              </div>
+              <div class="flex justify-between">
+                <dt class="text-gray-500">No. Daftar Yayasan</dt>
+                <dd class="font-medium text-gray-900 text-right text-xs">AHU-0003171.AH.01.12.Tahun 2025</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Struktur Organisasi -->
+  <section class="py-16 md:py-20 bg-gray-50">
+    <div class="container-custom">
+      <div class="max-w-5xl mx-auto">
+        <SectionHeader title="Struktur Organisasi" subtitle="Tiga organ utama yang saling melengkapi sesuai ketentuan perundang-undangan yayasan di Indonesia." />
+
+        <!-- Pembina -->
+        <div class="mb-10">
+          <div class="flex items-center gap-3 mb-4">
+            <Badge variant="primary">Pembina</Badge>
+            <span class="text-sm text-gray-500">— Pemegang kekuasaan tertinggi</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="bg-white rounded-xl p-5 border border-gray-200">
+              <div class="flex items-center gap-3 mb-3">
+                <div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center text-white font-bold text-lg">E</div>
+                <div>
+                  <div class="font-bold text-gray-900 text-sm">Eka Priyanta, S.PT</div>
+                  <div class="text-xs text-primary font-medium">Ketua Pembina</div>
+                </div>
+              </div>
+            </div>
+            <div class="bg-white rounded-xl p-5 border border-gray-200">
+              <div class="flex items-center gap-3 mb-3">
+                <div class="w-12 h-12 bg-primary/80 rounded-full flex items-center justify-center text-white font-bold text-lg">A</div>
+                <div>
+                  <div class="font-bold text-gray-900 text-sm">Agung Dwi Triyanto</div>
+                  <div class="text-xs text-gray-500">Anggota Pembina</div>
+                </div>
+              </div>
+            </div>
+            <div class="bg-white rounded-xl p-5 border border-gray-200">
+              <div class="flex items-center gap-3 mb-3">
+                <div class="w-12 h-12 bg-primary/80 rounded-full flex items-center justify-center text-white font-bold text-lg">I</div>
+                <div>
+                  <div class="font-bold text-gray-900 text-sm">Indro Achmadi</div>
+                  <div class="text-xs text-gray-500">Anggota Pembina</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pengurus -->
+        <div class="mb-10">
+          <div class="flex items-center gap-3 mb-4">
+            <Badge variant="secondary">Pengurus</Badge>
+            <span class="text-sm text-gray-500">— Pelaksana operasional harian</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="bg-white rounded-xl p-5 border border-gray-200">
+              <div class="flex items-center gap-3 mb-3">
+                <div class="w-12 h-12 bg-secondary rounded-full flex items-center justify-center text-primary-dark font-bold text-lg">S</div>
+                <div>
+                  <div class="font-bold text-gray-900 text-sm">Sigit Zuniardi</div>
+                  <div class="text-xs text-secondary-dark font-medium">Ketua Pengurus</div>
+                </div>
+              </div>
+            </div>
+            <div class="bg-white rounded-xl p-5 border border-gray-200">
+              <div class="flex items-center gap-3 mb-3">
+                <div class="w-12 h-12 bg-secondary/80 rounded-full flex items-center justify-center text-primary-dark font-bold text-lg">M</div>
+                <div>
+                  <div class="font-bold text-gray-900 text-sm">Mahfuz Musthofainal Akhyar</div>
+                  <div class="text-xs text-gray-500">Sekretaris</div>
+                </div>
+              </div>
+            </div>
+            <div class="bg-white rounded-xl p-5 border border-gray-200">
+              <div class="flex items-center gap-3 mb-3">
+                <div class="w-12 h-12 bg-secondary/80 rounded-full flex items-center justify-center text-primary-dark font-bold text-lg">R</div>
+                <div>
+                  <div class="font-bold text-gray-900 text-sm">Rian Hafid Fauzi</div>
+                  <div class="text-xs text-gray-500">Bendahara</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pengawas -->
+        <div>
+          <div class="flex items-center gap-3 mb-4">
+            <Badge variant="success">Pengawas</Badge>
+            <span class="text-sm text-gray-500">— Kontrol internal</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="bg-white rounded-xl p-5 border border-gray-200">
+              <div class="flex items-center gap-3 mb-3">
+                <div class="w-12 h-12 bg-success rounded-full flex items-center justify-center text-white font-bold text-lg">P</div>
+                <div>
+                  <div class="font-bold text-gray-900 text-sm">Priyanto, S.T</div>
+                  <div class="text-xs text-success font-medium">Ketua Pengawas</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lokasi -->
+  <section class="py-16 md:py-20 bg-white">
+    <div class="container-custom">
+      <div class="max-w-4xl mx-auto">
+        <SectionHeader title="Lokasi & Fasilitas" subtitle="Berkedudukan di Kabupaten Bantul, Provinsi Daerah Istimewa Yogyakarta." />
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div class="space-y-4">
+            <div class="flex items-start gap-3">
+              <Icon name="map-pin" size={20} class="text-primary mt-0.5 shrink-0" />
+              <div>
+                <h4 class="font-semibold text-gray-900 text-sm mb-1">Alamat Lengkap</h4>
+                <p class="text-sm text-gray-700">{CONTACT.address}</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <Icon name="phone" size={20} class="text-primary mt-0.5 shrink-0" />
+              <div>
+                <h4 class="font-semibold text-gray-900 text-sm mb-1">Telepon</h4>
+                <a href={`tel:${CONTACT.phone}`} class="text-sm text-gray-700 hover:text-primary transition-colors">{CONTACT.phone}</a>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <Icon name="mail" size={20} class="text-primary mt-0.5 shrink-0" />
+              <div>
+                <h4 class="font-semibold text-gray-900 text-sm mb-1">Email</h4>
+                <a href={`mailto:${CONTACT.email}`} class="text-sm text-gray-700 hover:text-primary transition-colors">{CONTACT.email}</a>
+              </div>
+            </div>
+          </div>
+          <div class="bg-gray-100 rounded-xl overflow-hidden aspect-video flex items-center justify-center text-gray-500 text-sm">
+            Google Maps — Segera hadir
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

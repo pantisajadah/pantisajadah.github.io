@@ -1,0 +1,52 @@
+---
+interface Props {
+  variant?: 'primary' | 'secondary' | 'outline' | 'ghost' | 'danger';
+  size?: 'sm' | 'md' | 'lg';
+  href?: string;
+  class?: string;
+  type?: 'button' | 'submit' | 'reset';
+}
+
+const {
+  variant = 'primary',
+  size = 'md',
+  href,
+  class: className = '',
+  type = 'button',
+  ...rest
+} = Astro.props;
+
+const variants = {
+  primary: 'bg-primary text-white hover:bg-primary-light shadow-md hover:shadow-lg',
+  secondary: 'bg-secondary text-primary-dark hover:bg-secondary-light shadow-md hover:shadow-lg',
+  outline: 'border-2 border-primary text-primary hover:bg-primary hover:text-white',
+  ghost: 'text-primary hover:bg-gray-100',
+  danger: 'bg-error text-white hover:bg-red-700 shadow-md',
+};
+
+const sizes = {
+  sm: 'px-4 py-2 text-sm',
+  md: 'px-6 py-3 text-base',
+  lg: 'px-8 py-4 text-lg',
+};
+
+const baseClasses = 'inline-flex items-center justify-center font-semibold rounded-lg transition-all duration-200 cursor-pointer focus:outline-none focus:ring-2 focus:ring-primary/30 focus:ring-offset-2';
+---
+
+{href ? (
+  <a
+    href={href}
+    class:list={[baseClasses, variants[variant], sizes[size], className]}
+    {...rest}
+  >
+    <slot />
+  </a>
+) : (
+  <button
+    type={type}
+    class:list={[baseClasses, variants[variant], sizes[size], className]}
+    {...rest}
+  >
+    <slot />
+  </button>
+)}

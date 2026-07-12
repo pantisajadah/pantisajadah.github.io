@@ -1,0 +1,108 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SectionHeader from '../../components/ui/SectionHeader.astro';
+import Icon from '../../components/ui/Icon.astro';
+import Button from '../../components/ui/Button.astro';
+import Badge from '../../components/ui/Badge.astro';
+---
+
+<BaseLayout
+  title="Tahfidz Al-Qur'an — Yayasan Panti Sajadah"
+  description="Program hafalan Al-Qur'an dengan metode modern dan pembimbingan ustadz/ustadzah yang berkompeten."
+>
+
+  <!-- Hero -->
+  <section class="bg-primary-dark text-white py-16 md:py-20">
+    <div class="container-custom text-center">
+      <Badge variant="secondary" class="mb-4">Program Keagamaan</Badge>
+      <h1 class="text-3xl md:text-4xl lg:text-5xl font-extrabold mb-4">
+        Tahfidz Al-Qur'an
+      </h1>
+      <p class="text-white/70 max-w-2xl mx-auto text-lg">
+        Menjaga Kemuliaan Kalamullah — program hafalan Al-Qur'an yang terstruktur dan berkelanjutan.
+      </p>
+    </div>
+  </section>
+
+  <!-- Tentang Program -->
+  <section class="py-16 md:py-20 bg-white">
+    <div class="container-custom">
+      <div class="max-w-4xl mx-auto">
+        <SectionHeader title="Tentang Program Tahfidz" subtitle="Membimbing anak-anak menghafal Al-Qur'an dengan metode yang efektif dan menyenangkan." />
+        <div class="prose max-w-none">
+          <p>
+            Program Tahfidz Al-Qur'an merupakan salah satu pilar utama keagamaan di Yayasan Panti Sajadah. Program ini dirancang untuk membimbing anak-anak asuh dalam menghafal Al-Qur'an secara bertahap dan berkelanjutan, dengan tetap memperhatikan kualitas hafalan dan pemahaman makna.
+          </p>
+          <p>
+            Kami percaya bahwa menghafal Al-Qur'an bukan sekadar menghafal kata-kata, tetapi juga memahami dan mengamalkan ajarannya. Oleh karena itu, program ini diintegrasikan dengan pembinaan akhlak dan pemahaman tafsir ayat-ayat yang dihafalkan.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Keunggulan -->
+  <section class="py-16 md:py-20 bg-gray-50">
+    <div class="container-custom">
+      <div class="max-w-4xl mx-auto">
+        <SectionHeader title="Keunggulan Program" subtitle="Metode yang efektif dan lingkungan yang kondusif untuk penghafalan Al-Qur'an." />
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="flex items-start gap-4 bg-white rounded-xl p-6 border border-gray-200">
+            <div class="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center shrink-0">
+              <Icon name="check" size={20} class="text-primary" />
+            </div>
+            <div>
+              <h3 class="font-bold text-gray-900 mb-1">Metode Bertahap</h3>
+              <p class="text-sm text-gray-700">Target hafalan per periode yang terukur dan realistis.</p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-4 bg-white rounded-xl p-6 border border-gray-200">
+            <div class="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center shrink-0">
+              <Icon name="check" size={20} class="text-primary" />
+            </div>
+            <div>
+              <h3 class="font-bold text-gray-900 mb-1">Pembimbing Ahli</h3>
+              <p class="text-sm text-gray-700">Ustadz/ustadzah berpengalaman dan hafidz/hafidzah.</p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-4 bg-white rounded-xl p-6 border border-gray-200">
+            <div class="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center shrink-0">
+              <Icon name="check" size={20} class="text-primary" />
+            </div>
+            <div>
+              <h3 class="font-bold text-gray-900 mb-1">Lingkungan Kondusif</h3>
+              <p class="text-sm text-gray-700">Suasana pesantren yang mendukung konsentrasi dan motivasi.</p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-4 bg-white rounded-xl p-6 border border-gray-200">
+            <div class="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center shrink-0">
+              <Icon name="check" size={20} class="text-primary" />
+            </div>
+            <div>
+              <h3 class="font-bold text-gray-900 mb-1">Integrasi Pendidikan</h3>
+              <p class="text-sm text-gray-700">Selaras dengan kurikulum pendidikan formal dan pembinaan karakter.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="py-16 md:py-20 bg-primary text-white">
+    <div class="container-custom text-center">
+      <h2 class="text-2xl md:text-3xl font-bold mb-4">Dukung Program Tahfidz</h2>
+      <p class="text-white/70 mb-8 max-w-xl mx-auto">
+        Bantu kami menyediakan mushaf Al-Qur'an, fasilitas belajar, dan pembimbingan bagi anak-anak asuh.
+      </p>
+      <Button href="/donasi" variant="secondary" size="lg">
+        <Icon name="heart" size={18} />
+        Donasi Sekarang
+      </Button>
+    </div>
+  </section>
+</BaseLayout>

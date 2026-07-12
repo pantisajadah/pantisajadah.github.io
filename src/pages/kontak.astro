@@ -1,0 +1,82 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE_TITLE, CONTACT } from '../consts';
+import Icon from '../components/ui/Icon.astro';
+---
+
+<BaseLayout title={`Hubungi Kami — ${SITE_TITLE.split('—')[0].trim()}`} description="Alamat, telepon, email, dan formulir kontak Yayasan Panti Sajadah, Bantul, DIY.">
+  <div class="py-12 md:py-16">
+    <div class="container-custom">
+      <div class="max-w-4xl mx-auto">
+        <h1 class="text-3xl md:text-4xl font-bold text-gray-900 mb-8">Hubungi Kami</h1>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <!-- Contact Info -->
+          <div class="space-y-6">
+            <div class="flex items-start gap-4">
+              <div class="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center shrink-0">
+                <Icon name="map-pin" size={20} class="text-primary" />
+              </div>
+              <div>
+                <h3 class="font-semibold text-gray-900 mb-1">Alamat</h3>
+                <p class="text-sm text-gray-700">{CONTACT.address}</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4">
+              <div class="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center shrink-0">
+                <Icon name="phone" size={20} class="text-primary" />
+              </div>
+              <div>
+                <h3 class="font-semibold text-gray-900 mb-1">Telepon</h3>
+                <a href={`tel:${CONTACT.phone}`} class="text-sm text-gray-700 hover:text-primary transition-colors">{CONTACT.phone}</a>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4">
+              <div class="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center shrink-0">
+                <Icon name="mail" size={20} class="text-primary" />
+              </div>
+              <div>
+                <h3 class="font-semibold text-gray-900 mb-1">Email</h3>
+                <a href={`mailto:${CONTACT.email}`} class="text-sm text-gray-700 hover:text-primary transition-colors">{CONTACT.email}</a>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4">
+              <div class="w-10 h-10 bg-green-500/10 rounded-lg flex items-center justify-center shrink-0">
+                <Icon name="whatsapp" size={20} class="text-green-600" />
+              </div>
+              <div>
+                <h3 class="font-semibold text-gray-900 mb-1">WhatsApp</h3>
+                <a href={CONTACT.whatsapp} target="_blank" rel="noopener noreferrer" class="text-sm text-gray-700 hover:text-primary transition-colors">Hubungi via WhatsApp</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Contact Form Placeholder -->
+          <div class="bg-gray-50 rounded-xl p-6">
+            <h3 class="font-semibold text-gray-900 mb-4">Kirim Pesan</h3>
+            <form class="space-y-4">
+              <div>
+                <label for="name" class="block text-sm font-medium text-gray-700 mb-1">Nama</label>
+                <input type="text" id="name" class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 text-sm" />
+              </div>
+              <div>
+                <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+                <input type="email" id="email" class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 text-sm" />
+              </div>
+              <div>
+                <label for="message" class="block text-sm font-medium text-gray-700 mb-1">Pesan</label>
+                <textarea id="message" rows={4} class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 text-sm resize-none"></textarea>
+              </div>
+              <button type="submit" class="w-full px-4 py-2.5 bg-primary text-white font-semibold rounded-lg hover:bg-primary-light transition-colors">
+                Kirim Pesan
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</BaseLayout>

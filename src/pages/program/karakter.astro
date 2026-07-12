@@ -1,0 +1,100 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SectionHeader from '../../components/ui/SectionHeader.astro';
+import Icon from '../../components/ui/Icon.astro';
+import Button from '../../components/ui/Button.astro';
+import Badge from '../../components/ui/Badge.astro';
+---
+
+<BaseLayout
+  title="Pembinaan Karakter — Yayasan Panti Sajadah"
+  description="Pengembangan soft skills, kepemimpinan, etika, dan keterampilan hidup mandiri bagi anak asuh."
+>
+
+  <!-- Hero -->
+  <section class="bg-primary-dark text-white py-16 md:py-20">
+    <div class="container-custom text-center">
+      <Badge variant="secondary" class="mb-4">Pembinaan</Badge>
+      <h1 class="text-3xl md:text-4xl lg:text-5xl font-extrabold mb-4">
+        Pembinaan Karakter & Life Skills
+      </h1>
+      <p class="text-white/70 max-w-2xl mx-auto text-lg">
+        Membangun Karakter Unggul dan Keterampilan Hidup Mandiri — bekal untuk masa depan yang cerah.
+      </p>
+    </div>
+  </section>
+
+  <!-- Tentang Program -->
+  <section class="py-16 md:py-20 bg-white">
+    <div class="container-custom">
+      <div class="max-w-4xl mx-auto">
+        <SectionHeader title="Membentuk Pribadi Utuh" subtitle="Pendidikan bukan hanya soal nilai akademis, tetapi juga pembentukan karakter dan keterampilan hidup." />
+        <div class="prose max-w-none">
+          <p>
+            Program Pembinaan Karakter & Life Skills dirancang untuk melengkapi pendidikan formal dan keagamaan anak-anak asuh dengan pengembangan diri yang holistik. Kami percaya bahwa anak-anak yang memiliki karakter kuat dan keterampilan hidup yang memadai akan lebih siap menghadapi tantangan kehidupan.
+          </p>
+          <p>
+            Program ini mencakup pengembangan soft skills seperti komunikasi, kerjasama tim, problem solving, serta keterampilan praktis seperti kepemimpinan, etika, dan kewirausahaan. Melalui berbagai kegiatan yang dirancang secara sistematis, anak-anak diajak untuk mengenal diri mereka sendiri, mengembangkan potensi, dan siap menjadi individu yang mandiri dan bermanfaat bagi masyarakat.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Kegiatan -->
+  <section class="py-16 md:py-20 bg-gray-50">
+    <div class="container-custom">
+      <div class="max-w-4xl mx-auto">
+        <SectionHeader title="Kegiatan Utama" subtitle="Berbagai aktivitas yang dirancang untuk membentuk karakter dan keterampilan hidup." />
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="bg-white rounded-xl p-6 border border-gray-200">
+            <div class="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center mb-3">
+              <Icon name="users" size={20} class="text-primary" />
+            </div>
+            <h3 class="font-bold text-gray-900 mb-2">Outbound & Team Building</h3>
+            <p class="text-sm text-gray-700">Kegiatan di alam terbuka untuk membangun kepercayaan diri, kerjasama, dan kepemimpinan.</p>
+          </div>
+
+          <div class="bg-white rounded-xl p-6 border border-gray-200">
+            <div class="w-10 h-10 bg-secondary/20 rounded-lg flex items-center justify-center mb-3">
+              <Icon name="book" size={20} class="text-secondary-dark" />
+            </div>
+            <h3 class="font-bold text-gray-900 mb-2">Seminar Motivasi</h3>
+            <p class="text-sm text-gray-700">Inspirasi dari tokoh-tokoh sukses untuk memotivasi anak-anak meraih cita-cita.</p>
+          </div>
+
+          <div class="bg-white rounded-xl p-6 border border-gray-200">
+            <div class="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center mb-3">
+              <Icon name="users" size={20} class="text-primary" />
+            </div>
+            <h3 class="font-bold text-gray-900 mb-2">Pelatihan Kepemimpinan</h3>
+            <p class="text-sm text-gray-700">Pengalaman memimpin dan mengambil keputusan dalam situasi nyata.</p>
+          </div>
+
+          <div class="bg-white rounded-xl p-6 border border-gray-200">
+            <div class="w-10 h-10 bg-success/10 rounded-lg flex items-center justify-center mb-3">
+              <Icon name="heart" size={20} class="text-success" />
+            </div>
+            <h3 class="font-bold text-gray-900 mb-2">Bakti Sosial</h3>
+            <p class="text-sm text-gray-700">Kegiatan sosial untuk menumbuhkan empati dan kepedulian terhadap sesama.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="py-16 md:py-20 bg-primary text-white">
+    <div class="container-custom text-center">
+      <h2 class="text-2xl md:text-3xl font-bold mb-4">Dukung Pembinaan Karakter</h2>
+      <p class="text-white/70 mb-8 max-w-xl mx-auto">
+        Bantu kami menyelenggarakan kegiatan pembinaan yang membentuk generasi Qur'ani yang berkarakter kuat.
+      </p>
+      <Button href="/donasi" variant="secondary" size="lg">
+        <Icon name="heart" size={18} />
+        Donasi Sekarang
+      </Button>
+    </div>
+  </section>
+</BaseLayout>

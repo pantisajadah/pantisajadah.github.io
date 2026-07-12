@@ -1,20 +1,49 @@
 ---
-import { type CollectionEntry, getCollection, render } from 'astro:content';
-import BlogPost from '../../layouts/BlogPost.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE_TITLE } from '../../consts';
+import { getCollection, render } from 'astro:content';
+import FormattedDate from '../../components/FormattedDate.astro';
+import Badge from '../../components/ui/Badge.astro';
+import { Image } from 'astro:assets';
 
 export async function getStaticPaths() {
-	const posts = await getCollection('blog');
-	return posts.map((post) => ({
-		params: { slug: post.id },
-		props: post,
-	}));
+  const posts = await getCollection('berita');
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: post,
+  }));
 }
-type Props = CollectionEntry<'blog'>;
 
 const post = Astro.props;
 const { Content } = await render(post);
 ---
 
-<BlogPost {...post.data}>
-	<Content />
-</BlogPost>
+<BaseLayout title={`${post.data.title} — ${SITE_TITLE.split('—')[0].trim()}`} description={post.data.description}>
+  <article>
+    {post.data.heroImage && (
+      <div class="w-full max-h-[400px] overflow-hidden">
+        <Image
+          width={1200}
+          height={600}
+          src={post.data.heroImage}
+          alt={post.data.title}
+          class="w-full h-full object-cover"
+        />
+      </div>
+    )}
+    <div class="prose px-4 py-8 md:py-12">
+      <div class="text-center mb-8">
+        <div class="flex items-center justify-center gap-2 mb-2">
+          <div class="text-sm text-gray-500">
+            <FormattedDate date={post.data.pubDate} />
+          </div>
+          {post.data.category && <Badge variant="primary">{post.data.category}</Badge>}
+        </div>
+        <h1 class="text-3xl md:text-4xl font-bold text-gray-900">{post.data.title}</h1>
+        {post.data.author && <p class="text-sm text-gray-500 mt-2">Oleh {post.data.author}</p>}
+        <hr class="mt-6" />
+      </div>
+      <Content />
+    </div>
+  </article>
+</BaseLayout>

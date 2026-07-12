@@ -1,0 +1,219 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE_TITLE, CONTACT } from '../consts';
+import SectionHeader from '../components/ui/SectionHeader.astro';
+import Icon from '../components/ui/Icon.astro';
+import Button from '../components/ui/Button.astro';
+import Card from '../components/ui/Card.astro';
+import Badge from '../components/ui/Badge.astro';
+---
+
+<BaseLayout
+  title="Donasi — Yayasan Panti Sajadah"
+  description="Berdonasi untuk Panti Asuhan Sajadah. Transparan, akuntabel, dan mudah. Setiap rupiah adalah amanah."
+>
+
+  <!-- Hero -->
+  <section class="bg-secondary py-16 md:py-20">
+    <div class="container-custom text-center">
+      <Icon name="heart" size={48} class="text-primary-dark mx-auto mb-4" />
+      <h1 class="text-3xl md:text-4xl lg:text-5xl font-extrabold text-primary-dark mb-4">
+        Donasi
+      </h1>
+      <p class="text-primary-dark/70 max-w-2xl mx-auto text-lg">
+        Setiap donasi Anda adalah amanah yang akan kami kelola dengan transparan dan akuntabel untuk kesejahteraan anak-anak asuh.
+      </p>
+    </div>
+  </section>
+
+  <!-- Pilihan Donasi -->
+  <section class="py-16 md:py-20 bg-white">
+    <div class="container-custom">
+      <div class="max-w-5xl mx-auto">
+        <SectionHeader title="Pilihan Donasi" subtitle="Pilih jenis donasi yang ingin Anda berikan." />
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <Card>
+            <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center mb-4">
+              <Icon name="heart" size={24} class="text-primary" />
+            </div>
+            <h3 class="text-lg font-bold text-gray-900 mb-2">Donasi Umum</h3>
+            <p class="text-sm text-gray-700 mb-4">
+              Untuk operasional yayasan, kebutuhan sehari-hari anak asuh, makan, pakaian, dan kebutuhan dasar lainnya.
+            </p>
+            <Badge variant="primary">100% untuk anak asuh</Badge>
+          </Card>
+
+          <Card>
+            <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center mb-4">
+              <Icon name="cpu" size={24} class="text-primary" />
+            </div>
+            <h3 class="text-lg font-bold text-gray-900 mb-2">Donasi Program IT/Digital</h3>
+            <p class="text-sm text-gray-700 mb-4">
+              Untuk pengadaan perangkat komputer, lisensi software, pelatihan, dan beasiswa IT bagi anak asuh.
+            </p>
+            <Badge variant="primary">Pondok IT/Digital</Badge>
+          </Card>
+
+          <Card>
+            <div class="w-12 h-12 bg-secondary/20 rounded-xl flex items-center justify-center mb-4">
+              <Icon name="book" size={24} class="text-secondary-dark" />
+            </div>
+            <h3 class="text-lg font-bold text-gray-900 mb-2">Donasi Pembangunan</h3>
+            <p class="text-sm text-gray-700 mb-4">
+              Untuk mendukung pembangunan fisik panti asuhan baru dengan fasilitas modern dan lengkap.
+            </p>
+            <Badge variant="secondary">Pembangunan Panti</Badge>
+          </Card>
+
+          <Card>
+            <div class="w-12 h-12 bg-success/10 rounded-xl flex items-center justify-center mb-4">
+              <Icon name="hand-heart" size={24} class="text-success" />
+            </div>
+            <h3 class="text-lg font-bold text-gray-900 mb-2">Wakaf</h3>
+            <p class="text-sm text-gray-700 mb-4">
+              Wakaf tunai atau wakaf produktif untuk keberlanjutan program yayasan dalam jangka panjang.
+            </p>
+            <Badge variant="success">Wakaf Produktif</Badge>
+          </Card>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cara Berdonasi -->
+  <section class="py-16 md:py-20 bg-gray-50">
+    <div class="container-custom">
+      <div class="max-w-4xl mx-auto">
+        <SectionHeader title="Cara Berdonasi" subtitle="Pilih metode yang paling mudah bagi Anda." />
+
+        <div class="space-y-6">
+          <!-- Transfer Bank -->
+          <div class="bg-white rounded-xl p-6 border border-gray-200">
+            <div class="flex items-center gap-3 mb-4">
+              <div class="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center">
+                <Icon name="check" size={20} class="text-primary" />
+              </div>
+              <h3 class="font-bold text-gray-900">Transfer Bank</h3>
+            </div>
+            <p class="text-sm text-gray-700 mb-3">
+              Transfer ke rekening resmi Yayasan Sadaqah Jariyah Dambaan Ummah:
+            </p>
+            <div class="bg-gray-50 rounded-lg p-4">
+              <p class="text-sm text-gray-500">Konfirmasi rekening akan segera tersedia.</p>
+            </div>
+          </div>
+
+          <!-- Online -->
+          <div class="bg-white rounded-xl p-6 border border-gray-200">
+            <div class="flex items-center gap-3 mb-4">
+              <div class="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center">
+                <Icon name="check" size={20} class="text-primary" />
+              </div>
+              <h3 class="font-bold text-gray-900">Donasi Online</h3>
+            </div>
+            <p class="text-sm text-gray-700 mb-3">
+              Melalui payment gateway dengan berbagai metode pembayaran:
+            </p>
+            <div class="flex flex-wrap gap-3">
+              <span class="px-4 py-2 bg-gray-100 rounded-lg text-sm font-medium text-gray-700">QRIS</span>
+              <span class="px-4 py-2 bg-gray-100 rounded-lg text-sm font-medium text-gray-700">Virtual Account</span>
+              <span class="px-4 py-2 bg-gray-100 rounded-lg text-sm font-medium text-gray-700">E-Wallet</span>
+              <span class="px-4 py-2 bg-gray-100 rounded-lg text-sm font-medium text-gray-700">Kartu Kredit</span>
+            </div>
+          </div>
+
+          <!-- WhatsApp -->
+          <div class="bg-white rounded-xl p-6 border border-gray-200">
+            <div class="flex items-center gap-3 mb-4">
+              <div class="w-10 h-10 bg-green-500/10 rounded-lg flex items-center justify-center">
+                <Icon name="whatsapp" size={20} class="text-green-600" />
+              </div>
+              <h3 class="font-bold text-gray-900">Hubungi Langsung</h3>
+            </div>
+            <p class="text-sm text-gray-700 mb-3">
+              Untuk donasi dalam jumlah besar atau penjemputan donasi, hubungi kami langsung:
+            </p>
+            <a
+              href={CONTACT.whatsapp}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 px-5 py-2.5 bg-green-500 text-white font-semibold rounded-lg hover:bg-green-600 transition-colors text-sm"
+            >
+              <Icon name="whatsapp" size={16} />
+              Hubungi via WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Transparansi -->
+  <section class="py-16 md:py-20 bg-white">
+    <div class="container-custom">
+      <div class="max-w-4xl mx-auto">
+        <SectionHeader title="Transparansi Penggunaan Dana" subtitle="Kami berkomitmen untuk mengelola setiap donasi dengan transparan dan akuntabel." />
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="text-center">
+            <div class="w-16 h-16 bg-primary/10 rounded-2xl flex items-center justify-center mx-auto mb-4">
+              <Icon name="check" size={32} class="text-primary" />
+            </div>
+            <h3 class="font-bold text-gray-900 mb-2">Laporan Keuangan</h3>
+            <p class="text-sm text-gray-700">Laporan keuangan bulanan dan tahunan yang dapat diunduh publik.</p>
+          </div>
+
+          <div class="text-center">
+            <div class="w-16 h-16 bg-primary/10 rounded-2xl flex items-center justify-center mx-auto mb-4">
+              <Icon name="check" size={32} class="text-primary" />
+            </div>
+            <h3 class="font-bold text-gray-900 mb-2">Dokumentasi Kegiatan</h3>
+            <p class="text-sm text-gray-700">Foto dan video kegiatan serta penggunaan dana donasi.</p>
+          </div>
+
+          <div class="text-center">
+            <div class="w-16 h-16 bg-primary/10 rounded-2xl flex items-center justify-center mx-auto mb-4">
+              <Icon name="check" size={32} class="text-primary" />
+            </div>
+            <h3 class="font-bold text-gray-900 mb-2">Daftar Donatur</h3>
+            <p class="text-sm text-gray-700">Ucapan terima kasih kepada para donatur (opsional/inisial).</p>
+          </div>
+        </div>
+
+        <div class="text-center mt-8">
+          <Button href="/transparansi" variant="outline" size="md">
+            Lihat Laporan Transparansi
+            <Icon name="external-link" size={16} />
+          </Button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Donasi -->
+  <section class="py-16 md:py-20 bg-gray-50">
+    <div class="container-custom">
+      <div class="max-w-3xl mx-auto">
+        <SectionHeader title="Pertanyaan Umum" subtitle="Jawaban atas pertanyaan yang sering ditanyakan seputar donasi." />
+
+        <div class="space-y-4">
+          <div class="bg-white rounded-xl p-6 border border-gray-200">
+            <h3 class="font-bold text-gray-900 mb-2">Apakah donasi saya bisa dipotong pajak?</h3>
+            <p class="text-sm text-gray-700">Donasi kepada yayasan yang memiliki legalitas lengkap dapat digunakan sebagai pengurang penghasilan kena pajak. Silakan hubungi kami untuk bukti setoran donasi.</p>
+          </div>
+
+          <div class="bg-white rounded-xl p-6 border border-gray-200">
+            <h3 class="font-bold text-gray-900 mb-2">Bagaimana saya tahu donasi saya sampai?</h3>
+            <p class="text-sm text-gray-700">Kami akan mengirimkan konfirmasi penerimaan donasi melalui WhatsApp atau email. Laporan penggunaan dana juga dipublikasikan secara berkala di website.</p>
+          </div>
+
+          <div class="bg-white rounded-xl p-6 border border-gray-200">
+            <h3 class="font-bold text-gray-900 mb-2">Bisakah saya berdonasi langsung ke panti?</h3>
+            <p class="text-sm text-gray-700">Tentu bisa. Hubungi kami melalui WhatsApp untuk menjadwalkan kunjungan atau penjemputan donasi.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,181 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SectionHeader from '../../components/ui/SectionHeader.astro';
+import Icon from '../../components/ui/Icon.astro';
+import Button from '../../components/ui/Button.astro';
+import Badge from '../../components/ui/Badge.astro';
+---
+
+<BaseLayout
+  title="Pondok IT/Digital — Yayasan Panti Sajadah"
+  description="Kurikulum coding, desain grafis, dan digital marketing untuk kemandirian ekonomi anak asuh di era digital."
+>
+
+  <!-- Hero -->
+  <section class="bg-primary-dark text-white py-16 md:py-20">
+    <div class="container-custom text-center">
+      <Badge variant="secondary" class="mb-4">Program Unggulan</Badge>
+      <h1 class="text-3xl md:text-4xl lg:text-5xl font-extrabold mb-4">
+        Pondok IT/Digital
+      </h1>
+      <p class="text-white/70 max-w-2xl mx-auto text-lg">
+        Mencetak generasi muslim berkemajuan teknologi — membekali anak asuh dengan keterampilan yang relevan dengan kebutuhan industri 4.0.
+      </p>
+    </div>
+  </section>
+
+  <!-- Visi Program -->
+  <section class="py-16 md:py-20 bg-white">
+    <div class="container-custom">
+      <div class="max-w-4xl mx-auto">
+        <SectionHeader title="Visi Program" subtitle="Mewujudkan kemandirian ekonomi anak asuh melalui penguasaan teknologi informasi." />
+        <div class="prose max-w-none">
+          <p>
+            Program Pondok IT/Digital adalah program unggulan Yayasan Panti Sajadah yang dirancang untuk membekali anak-anak asuh yatim dhuafa dengan keterampilan teknologi informasi yang kompetitif. Dalam era Revolusi Industri 4.0, penguasaan teknologi bukan lagi kemewahan, melainkan kebutuhan dasar untuk bisa bersaing dan mandiri secara ekonomi.
+          </p>
+          <p>
+            Melalui kurikulum yang terstruktur dan praktis, anak-anak asuh tidak hanya belajar teori, tetapi langsung terjun ke proyek-proyek nyata yang bisa menjadi portofolio mereka. Tujuan akhirnya adalah agar mereka bisa menjadi <strong>Technopreneur Qur'ani</strong> — individu yang mengintegrasikan nilai-nilai spiritual dengan keunggulan teknologi.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Kurikulum -->
+  <section class="py-16 md:py-20 bg-gray-50">
+    <div class="container-custom">
+      <div class="max-w-5xl mx-auto">
+        <SectionHeader title="Kurikulum IT/Digital" subtitle="Enam bidang studi utama yang membentuk komplit seorang technopreneur." />
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div class="bg-white rounded-xl p-6 border border-gray-200">
+            <div class="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center mb-3">
+              <Icon name="cpu" size={20} class="text-primary" />
+            </div>
+            <h3 class="font-bold text-gray-900 mb-2">Dasar Pemrograman</h3>
+            <p class="text-sm text-gray-700 mb-3">Logika pemrograman, Python/JavaScript dasar, algoritma dan data structures.</p>
+            <Badge variant="primary">Output: Program sederhana</Badge>
+          </div>
+
+          <div class="bg-white rounded-xl p-6 border border-gray-200">
+            <div class="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center mb-3">
+              <Icon name="globe" size={20} class="text-primary" />
+            </div>
+            <h3 class="font-bold text-gray-900 mb-2">Web Development</h3>
+            <p class="text-sm text-gray-700 mb-3">HTML, CSS, JavaScript, dan framework modern seperti React atau Vue.</p>
+            <Badge variant="primary">Output: Website responsif</Badge>
+          </div>
+
+          <div class="bg-white rounded-xl p-6 border border-gray-200">
+            <div class="w-10 h-10 bg-secondary/20 rounded-lg flex items-center justify-center mb-3">
+              <Icon name="heart" size={20} class="text-secondary-dark" />
+            </div>
+            <h3 class="font-bold text-gray-900 mb-2">Desain Grafis</h3>
+            <p class="text-sm text-gray-700 mb-3">Adobe Photoshop/Illustrator, Figma, dan prinsip UI/UX dasar.</p>
+            <Badge variant="secondary">Output: Desain visual</Badge>
+          </div>
+
+          <div class="bg-white rounded-xl p-6 border border-gray-200">
+            <div class="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center mb-3">
+              <Icon name="users" size={20} class="text-primary" />
+            </div>
+            <h3 class="font-bold text-gray-900 mb-2">Digital Marketing</h3>
+            <p class="text-sm text-gray-700 mb-3">SEO, SEM, Social Media Marketing, Content Marketing, dan analisis data.</p>
+            <Badge variant="primary">Output: Kampanye digital</Badge>
+          </div>
+
+          <div class="bg-white rounded-xl p-6 border border-gray-200">
+            <div class="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center mb-3">
+              <Icon name="cpu" size={20} class="text-primary" />
+            </div>
+            <h3 class="font-bold text-gray-900 mb-2">Jaringan Komputer</h3>
+            <p class="text-sm text-gray-700 mb-3">Dasar-dasar jaringan, infrastruktur IT, dan keamanan siber.</p>
+            <Badge variant="primary">Output: Pemahaman jaringan</Badge>
+          </div>
+
+          <div class="bg-white rounded-xl p-6 border border-gray-200">
+            <div class="w-10 h-10 bg-success/10 rounded-lg flex items-center justify-center mb-3">
+              <Icon name="users" size={20} class="text-success" />
+            </div>
+            <h3 class="font-bold text-gray-900 mb-2">Soft Skills</h3>
+            <p class="text-sm text-gray-700 mb-3">Komunikasi, kerjasama tim, problem solving, dan kepemimpinan.</p>
+            <Badge variant="success">Output: Siap bekerja</Badge>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Metode & Fasilitas -->
+  <section class="py-16 md:py-20 bg-white">
+    <div class="container-custom">
+      <div class="max-w-4xl mx-auto">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div>
+            <h3 class="text-xl font-bold text-gray-900 mb-4 flex items-center gap-2">
+              <Icon name="check" size={20} class="text-primary" />
+              Metode Pembelajaran
+            </h3>
+            <ul class="space-y-3 text-sm text-gray-700">
+              <li class="flex items-start gap-2">
+                <Icon name="chevron-right" size={16} class="text-primary mt-0.5 shrink-0" />
+                <span><strong>Project-based learning</strong> — Belajar melalui proyek nyata yang relevan</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <Icon name="chevron-right" size={16} class="text-primary mt-0.5 shrink-0" />
+                <span><strong>Mentor profesional</strong> — Dipandu oleh praktisi IT berpengalaman</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <Icon name="chevron-right" size={16} class="text-primary mt-0.5 shrink-0" />
+                <span><strong>Sertifikasi industri</strong> — Persiapan sertifikasi untuk daya saing</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <Icon name="chevron-right" size={16} class="text-primary mt-0.5 shrink-0" />
+                <span><strong>Portofolio digital</strong> — Setiap anak memiliki portofolio online</span>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="text-xl font-bold text-gray-900 mb-4 flex items-center gap-2">
+              <Icon name="check" size={20} class="text-primary" />
+              Fasilitas Pendukung
+            </h3>
+            <ul class="space-y-3 text-sm text-gray-700">
+              <li class="flex items-start gap-2">
+                <Icon name="chevron-right" size={16} class="text-primary mt-0.5 shrink-0" />
+                <span>Laboratorium komputer modern</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <Icon name="chevron-right" size={16} class="text-primary mt-0.5 shrink-0" />
+                <span>Akses internet cepat dan stabil</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <Icon name="chevron-right" size={16} class="text-primary mt-0.5 shrink-0" />
+                <span>Perpustakaan digital</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <Icon name="chevron-right" size={16} class="text-primary mt-0.5 shrink-0" />
+                <span>Ruang diskusi dan kolaborasi</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="py-16 md:py-20 bg-primary text-white">
+    <div class="container-custom text-center">
+      <h2 class="text-2xl md:text-3xl font-bold mb-4">Dukung Program IT Kami</h2>
+      <p class="text-white/70 mb-8 max-w-xl mx-auto">
+        Bantu kami menyediakan perangkat komputer, akses internet, dan mentor profesional bagi anak-anak asuh.
+      </p>
+      <Button href="/donasi" variant="secondary" size="lg">
+        <Icon name="heart" size={18} />
+        Donasi Sekarang
+      </Button>
+    </div>
+  </section>
+</BaseLayout>
