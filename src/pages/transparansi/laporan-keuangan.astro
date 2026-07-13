@@ -1,0 +1,87 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SectionHeader from '../../components/ui/SectionHeader.astro';
+import Icon from '../../components/ui/Icon.astro';
+import Card from '../../components/ui/Card.astro';
+import Badge from '../../components/ui/Badge.astro';
+import Button from '../../components/ui/Button.astro';
+
+const title = 'Laporan Keuangan — Yayasan Panti Sajadah';
+const description = 'Laporan keuangan bulanan dan tahunan Yayasan Panti Sajadah. Transparansi pengelolaan dana donasi.';
+
+const reports = [
+  {
+    year: '2025',
+    period: 'Periode Januari - Desember 2025',
+    status: 'coming',
+  },
+  {
+    year: '2024',
+    period: 'Periode Januari - Desember 2024',
+    status: 'coming',
+  }
+];
+---
+
+<BaseLayout title={title} description={description}>
+  <!-- Hero -->
+  <section class="bg-gradient-to-b from-primary-50 to-white py-16 md:py-20">
+    <div class="container-custom">
+      <nav class="mb-8">
+        <a href="/transparansi" class="text-sm text-neutral-500 hover:text-primary transition flex items-center gap-1">
+          <Icon name="chevron-right" size={14} class="rotate-180" />
+          Kembali ke Transparansi
+        </a>
+      </nav>
+      <h1 class="text-3xl font-bold tracking-tight text-neutral-900 sm:text-4xl">
+        Laporan Keuangan
+      </h1>
+      <p class="mt-4 text-lg text-neutral-600 max-w-2xl">
+        Laporan keuangan bulanan dan tahunan yang dapat diunduh. Transparansi pengelolaan dana donasi adalah komitmen kami.
+      </p>
+    </div>
+  </section>
+
+  <!-- Reports -->
+  <section class="py-16 md:py-20">
+    <div class="container-custom">
+      <div class="max-w-3xl mx-auto space-y-6">
+        {reports.map((report) => (
+          <Card>
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-4">
+                <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center">
+                  <Icon name="newspaper" size={24} class="text-primary" />
+                </div>
+                <div>
+                  <h3 class="font-bold text-gray-900">Laporan Keuangan Tahun {report.year}</h3>
+                  <p class="text-sm text-gray-500">{report.period}</p>
+                </div>
+              </div>
+              {report.status === 'coming' ? (
+                <Badge variant="primary">Segera Hadir</Badge>
+              ) : (
+                <Button href="#" variant="outline" size="sm">
+                  <Icon name="external-link" size={14} />
+                  Unduh
+                </Button>
+              )}
+            </div>
+          </Card>
+        ))}
+
+        <div class="bg-neutral-50 rounded-xl p-8 text-center mt-8">
+          <Icon name="mail" size={32} class="text-neutral-400 mx-auto mb-4" />
+          <h3 class="font-bold text-neutral-900 mb-2">Membutuhkan Laporan?</h3>
+          <p class="text-sm text-neutral-600 mb-4">
+            Jika Anda memerlukan laporan keuangan yang belum tersedia di halaman ini, silakan hubungi kami.
+          </p>
+          <Button href="mailto:info@sajadah.or.id" variant="outline" size="sm">
+            <Icon name="mail" size={14} />
+            Email Kami
+          </Button>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

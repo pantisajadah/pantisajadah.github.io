@@ -1,0 +1,86 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SectionHeader from '../../components/ui/SectionHeader.astro';
+import Icon from '../../components/ui/Icon.astro';
+import Card from '../../components/ui/Card.astro';
+import Badge from '../../components/ui/Badge.astro';
+
+const title = 'Laporan Dampak — Yayasan Panti Sajadah';
+const description = 'Dokumentasi cerita sukses dan dampak nyata dari donasi yang Anda berikan.';
+
+const impacts = [
+  {
+    title: 'Dampak Program Pendidikan',
+    description: 'Bagaimana donasi Anda membantu anak-anak asuh mendapatkan pendidikan berkualitas.',
+    badge: 'Pendidikan',
+  },
+  {
+    title: 'Progres Pembangunan',
+    description: 'Update terkini mengenai progres pembangunan panti asuhan baru.',
+    badge: 'Infrastruktur',
+  },
+  {
+    title: 'Program Tahfidz Quran',
+    description: 'Pencapaian anak-anak dalam menghafal Al-Quran dan dampak spiritualnya.',
+    badge: 'Keagamaan',
+  },
+  {
+    title: 'Kesehatan & Gizi',
+    description: 'Program pemeriksaan kesehatan dan perbaikan gizi anak-anak asuh.',
+    badge: 'Kesehatan',
+  }
+];
+---
+
+<BaseLayout title={title} description={description}>
+  <!-- Hero -->
+  <section class="bg-gradient-to-b from-primary-50 to-white py-16 md:py-20">
+    <div class="container-custom">
+      <nav class="mb-8">
+        <a href="/transparansi" class="text-sm text-neutral-500 hover:text-primary transition flex items-center gap-1">
+          <Icon name="chevron-right" size={14} class="rotate-180" />
+          Kembali ke Transparansi
+        </a>
+      </nav>
+      <h1 class="text-3xl font-bold tracking-tight text-neutral-900 sm:text-4xl">
+        Laporan Dampak
+      </h1>
+      <p class="mt-4 text-lg text-neutral-600 max-w-2xl">
+        Dokumentasi cerita sukses dan dampak nyata dari donasi yang Anda berikan.
+      </p>
+    </div>
+  </section>
+
+  <!-- Impact Cards -->
+  <section class="py-16 md:py-20">
+    <div class="container-custom">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+        {impacts.map((item) => (
+          <Card>
+            <div class="aspect-video bg-gray-100 rounded-lg mb-4 flex items-center justify-center text-gray-400 text-sm">
+              Foto kegiatan — Segera hadir
+            </div>
+            <Badge variant="primary" class="mb-2">{item.badge}</Badge>
+            <h3 class="font-bold text-gray-900 mb-2">{item.title}</h3>
+            <p class="text-sm text-gray-700">{item.description}</p>
+          </Card>
+        ))}
+      </div>
+
+      <div class="bg-neutral-50 rounded-xl p-8 text-center mt-12 max-w-2xl mx-auto">
+        <Icon name="mail" size={32} class="text-neutral-400 mx-auto mb-4" />
+        <h3 class="font-bold text-neutral-900 mb-2">Ingin Berkontribusi?</h3>
+        <p class="text-sm text-neutral-600 mb-4">
+          Dampak nyata tidak mungkin terjadi tanpa dukungan Anda. Bergabunglah bersama kami.
+        </p>
+        <a
+          href="/donasi"
+          class="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-white shadow-sm hover:bg-primary-600 transition"
+        >
+          <Icon name="heart" size={16} />
+          Donasi Sekarang
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,178 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionHeader from '../components/ui/SectionHeader.astro';
+import Icon from '../components/ui/Icon.astro';
+
+const title = 'FAQ — Yayasan Panti Sajadah';
+const description = 'Pertanyaan yang sering ditanyakan seputar Yayasan Panti Sajadah, program, donasi, dan cara berpartisipasi.';
+
+const faqGroups = [
+  {
+    title: 'Tentang Yayasan',
+    items: [
+      {
+        q: 'Apa itu Yayasan Panti Sajadah?',
+        a: 'Yayasan Sadaqah Jariyah Dambaan Ummah adalah organisasi nirlaba yang bergerak di bidang pendidikan dan sosial, dengan fokus pada pemberdayasan anak yatim dan dhuafa melalui pendidikan karakter, tahfidz Quran, dan keterampilan digital.'
+      },
+      {
+        q: 'Di mana lokasi panti asuhan?',
+        a: 'Kami berlokasi di Karanggayam, Bantulkarang, Ringinharjo, Bantul, DIY 55712. Silakan kunjungi kami atau hubungi WhatsApp untuk menjadwalkan kunjungan.'
+      },
+      {
+        q: 'Berapa jumlah anak asuh saat ini?',
+        a: 'Saat ini kami menampung sekitar 30+ anak yatim dan dhuafa. Jumlah ini terus bertambah seiring berkembangnya program kami.'
+      },
+      {
+        q: 'Bagaimana legalitas yayasan?',
+        a: 'Kami adalah yayasan resmi yang terdaftar di Kementerian Hukum dan HAM RI. Semua laporan keuangan dan kegiatan kami dapat dipertanggungjawabkan secara hukum dan audited.'
+      }
+    ]
+  },
+  {
+    title: 'Program & Kegiatan',
+    items: [
+      {
+        q: 'Program apa saja yang dijalankan?',
+        a: 'Kami menjalankan tiga program utama: (1) Pondok IT — pendidikan teknologi digital, (2) Tahfidz Quran — hafalan dan pemahaman Al-Quran, dan (3) Pembentukan Karakter — pendidikan karakter Islami.'
+      },
+      {
+        q: 'Siapa yang bisa menjadi anak asuh?',
+        a: 'Anak yatim, piatu, dan dhuafa usia 6-18 tahun. Prioritas diberikan kepada anak yang tidak memiliki akses pendidikan memadai. Silakan hubungi kami untuk proses pendaftaran.'
+      },
+      {
+        q: 'Apakah ada program untuk orang dewasa?',
+        a: 'Saat ini fokus kami adalah anak-anak dan remaja. Namun, kami berencana membuka program keterampilan dewasa di masa mendatang. Ikuti media sosial kami untuk update terbaru.'
+      }
+    ]
+  },
+  {
+    title: 'Donasi & Dukungan',
+    items: [
+      {
+        q: 'Bagaimana cara berdonasi?',
+        a: 'Anda dapat berdonasi melalui transfer bank (BCA, Mandiri, BRI, Muamalat), e-wallet (GoPay, OVO, Dana, ShopeePay, AstraPay, LinkAja), atau QRIS. Kunjungi halaman donasi untuk detail lengkap.'
+      },
+      {
+        q: 'Apakah donasi saya bisa dipotong pajak?',
+        a: 'Donasi kepada yayasan yang memiliki legalitas lengkap dapat digunakan sebagai pengurang penghasilan kena pajak. Silakan hubungi kami untuk bukti setoran donasi.'
+      },
+      {
+        q: 'Bagaimana saya tahu donasi saya sampai?',
+        a: 'Kami akan mengirimkan konfirmasi penerimaan donasi melalui WhatsApp atau email. Laporan penggunaan dana juga dipublikasikan secara berkala di website.'
+      },
+      {
+        q: 'Bisakah saya berdonasi langsung ke panti?',
+        a: 'Tentu bisa. Hubungi kami melalui WhatsApp untuk menjadwalkan kunjungan atau penjemputan donasi.'
+      },
+      {
+        q: 'Donasi minimal berapa?',
+        a: 'Tidak ada donasi minimal. Setiap rupiah yang Anda berikan sangat berarti bagi anak-anak kami. Yang terpenting adalah keikhlasan dan konsistensi.'
+      }
+    ]
+  },
+  {
+    title: 'Transparansi & Pelaporan',
+    items: [
+      {
+        q: 'Bagaimana saya bisa melihat laporan keuangan?',
+        a: 'Laporan keuangan dan dampak kami publikasikan di halaman Transparansi. Anda bisa melihat laporan keuangan bulanan, laporan dampak, dan daftar donatur.'
+      },
+      {
+        q: 'Apakah ada audit eksternal?',
+        a: 'Ya, kami melakukan audit tahunan oleh akuntan publik independen. Hasil audit tersedia untuk donatur yang memintanya.'
+      },
+      {
+        q: 'Dana donasi digunakan untuk apa saja?',
+        a: 'Dana digunakan untuk: (1) Pendidikan — buku, alat tulis, biaya guru, (2) Makan & gizi — asupan sehat harian, (3) Tempat tinggal — perawatan fasilitas asrama, (4) Kesehatan — pemeriksaan kesehatan dan pengobatan.'
+      }
+    ]
+  }
+];
+---
+
+<BaseLayout title={title} description={description}>
+  <!-- Hero -->
+  <section class="bg-gradient-to-b from-primary-50 to-white py-16 md:py-20">
+    <div class="container-custom text-center">
+      <h1 class="text-3xl font-bold tracking-tight text-neutral-900 sm:text-4xl">
+        Pertanyaan yang Sering Diajukan
+      </h1>
+      <p class="mt-4 text-lg text-neutral-600 max-w-2xl mx-auto">
+        Temukan jawaban atas pertanyaan umum seputar yayasan, program, donasi, dan transparansi kami.
+      </p>
+    </div>
+  </section>
+
+  <!-- FAQ Groups -->
+  <section class="py-16 md:py-20">
+    <div class="container-custom">
+      <div class="space-y-16">
+        {faqGroups.map((group) => (
+          <div>
+            <h2 class="text-xl font-bold text-neutral-900 mb-6 flex items-center gap-2">
+              <Icon name="book" size={20} class="text-primary" />
+              {group.title}
+            </h2>
+            <div class="space-y-4">
+              {group.items.map((item) => (
+                <details class="group bg-white rounded-xl border border-gray-200 shadow-sm transition-all duration-200 open:shadow-md [&_summary::-webkit-details-marker]:hidden">
+                  <summary class="flex items-center justify-between p-6 cursor-pointer select-none focus:outline-none">
+                    <h3 class="font-bold text-gray-900 pr-4">{item.q}</h3>
+                    <div class="w-8 h-8 bg-gray-50 group-open:bg-primary/10 rounded-lg flex items-center justify-center shrink-0 transition-colors">
+                      <Icon name="chevron-down" size={16} class="text-gray-500 group-open:text-primary group-open:rotate-180 transition-transform duration-200" />
+                    </div>
+                  </summary>
+                  <div class="px-6 pb-6 border-t border-gray-100 pt-4">
+                    <p class="text-sm text-gray-700 leading-relaxed">{item.a}</p>
+                  </div>
+                </details>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <!-- CTA -->
+      <div class="mt-16 text-center bg-primary-50 rounded-2xl p-8 md:p-12">
+        <h3 class="text-xl font-bold text-neutral-900">Masih Punya Pertanyaan?</h3>
+        <p class="mt-2 text-neutral-600">
+          Jangan ragu untuk menghubungi kami langsung.
+        </p>
+        <div class="mt-6 flex flex-col sm:flex-row gap-4 justify-center">
+          <a
+            href="https://wa.me/6283146452122?text=Halo,%20saya%20ingin%20bertanya%20tentang%20Yayasan%20Panti%20Sajadah"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-white shadow-sm hover:bg-primary-600 transition"
+          >
+            <Icon name="whatsapp" size={16} />
+            WhatsApp Kami
+          </a>
+          <a
+            href="mailto:info@sajadah.or.id"
+            class="inline-flex items-center justify-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-neutral-900 shadow-sm ring-1 ring-inset ring-neutral-300 hover:bg-neutral-50 transition"
+          >
+            <Icon name="mail" size={16} />
+            Email Kami
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<!-- JSON-LD FAQPage Schema -->
+<script type="application/ld+json" set:html={JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": faqGroups.flatMap(group =>
+    group.items.map(item => ({
+      "@type": "Question",
+      "name": item.q,
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": item.a
+      }
+    }))
+  )
+})} />
