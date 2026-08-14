@@ -9,7 +9,7 @@ import tailwindcss from '@tailwindcss/vite';
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://pantisajadah.github.io',
+  site: process.env.PUBLIC_SITE_URL || 'https://sajadah.or.id',
   base: '/',
   integrations: [
     mdx(),
