@@ -2,7 +2,7 @@
 title: 'Mendesak: Pembangunan Asrama untuk Anak Yatim dan Dhuafa'
 description: 'Yayasan Panti Sajadah membutuhkan dana Rp300.000.000 untuk pembangunan asrama yang layak bagi anak-anak yatim dan dhuafa. Mari bersama wujudkan tempat tinggal yang nyaman untuk mereka.'
 pubDate: '2026-07-12'
-heroImage: '../../assets/blog-placeholder-1.jpg'
+heroImage: '../../assets/kegiatan/syawalan/20260412_094406.jpg'
 author: 'Admin'
 category: 'Donasi'
 ---

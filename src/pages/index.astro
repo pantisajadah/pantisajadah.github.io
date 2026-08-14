@@ -12,40 +12,126 @@ import { getCollection } from 'astro:content';
 const latestPosts = (await getCollection('berita'))
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
   .slice(0, 3);
+
+// Real Activity Gallery Items
+const galleryItems = [
+  {
+    src: '/images/kegiatan/santunan-juni/20260614_100252.jpg',
+    title: 'Santunan Rutin Juni 2026',
+    category: 'santunan',
+    badge: 'Santunan Yatim',
+  },
+  {
+    src: '/images/kegiatan/qurban-1447h/20260528_095822.jpg',
+    title: 'Ibadah Qurban 1447H',
+    category: 'qurban',
+    badge: 'Ibadah Qurban',
+  },
+  {
+    src: '/images/kegiatan/bukber-uny/20260308_184113.jpg',
+    title: 'Bukber & Silaturahmi UNY',
+    category: 'silaturahmi',
+    badge: 'Silaturahmi',
+  },
+  {
+    src: '/images/kegiatan/bukber-sgm/20260314_174709.jpg',
+    title: 'Kebersamaan Bukber SGM',
+    category: 'silaturahmi',
+    badge: 'Silaturahmi',
+  },
+  {
+    src: '/images/kegiatan/syawalan/20260412_094406.jpg',
+    title: 'Syawalan & Penggalangan Dana',
+    category: 'donasi',
+    badge: 'Penggalangan Dana',
+  },
+  {
+    src: '/images/kegiatan/santunan-juni/20260614_100647.jpg',
+    title: 'Kajian & Tahfidz Santri',
+    category: 'santunan',
+    badge: 'Tahfidz Qur\'an',
+  },
+  {
+    src: '/images/kegiatan/qurban-1447h/20260528_083730.jpg',
+    title: 'Penyaluran Daging Qurban',
+    category: 'qurban',
+    badge: 'Ibadah Qurban',
+  },
+  {
+    src: '/images/kegiatan/bukber-uny/20260308_154054.jpg',
+    title: 'Kuis & Motivasi Santri',
+    category: 'silaturahmi',
+    badge: 'Pembinaan',
+  },
+];
 ---
 
 <BaseLayout title={SITE_TITLE} description={SITE_DESCRIPTION}>
   <!-- Hero Section -->
-  <section class="relative bg-primary-dark text-white overflow-hidden">
-    <div class="absolute inset-0 bg-gradient-to-br from-primary-dark via-primary to-primary-dark opacity-90"></div>
-    <div class="relative container-custom py-20 md:py-28 lg:py-36">
+  <section class="relative bg-primary-dark text-white overflow-hidden min-h-[85vh] flex items-center">
+    <!-- Background Image Overlay -->
+    <div class="absolute inset-0 z-0">
+      <img
+        src="/images/kegiatan/santunan-juni/20260614_100252.jpg"
+        alt="Suasana Panti Sajadah"
+        class="w-full h-full object-cover object-center scale-105 filter blur-[1px] brightness-[0.35]"
+      />
+      <div class="absolute inset-0 bg-gradient-to-t from-primary-dark via-primary-dark/80 to-transparent"></div>
+    </div>
+
+    <div class="relative container-custom py-16 md:py-24 lg:py-32 z-10">
       <div class="max-w-3xl mx-auto text-center">
-        <div class="inline-flex items-center gap-2 px-4 py-2 bg-white/10 rounded-full text-sm mb-6 backdrop-blur-sm">
-          <Icon name="book" size={16} />
+        <div class="inline-flex items-center gap-2 px-4 py-2 bg-white/10 rounded-full text-xs sm:text-sm font-semibold mb-6 backdrop-blur-md border border-white/20">
+          <Icon name="book" size={16} class="text-secondary" />
           <span>Yayasan Sadaqah Jariyah Dambaan Ummah</span>
         </div>
-        <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold mb-6 leading-tight animate-fade-in-up">
-          Mencetak Generasi Qur'ani, <span class="text-secondary">Mandiri Digital</span>
+
+        <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold mb-6 leading-tight animate-fade-in-up">
+          Mencetak Generasi Qur'ani,<br />
+          <span class="text-secondary underline decoration-secondary/30 decoration-wavy decoration-2">Mandiri Digital</span>
         </h1>
-        <p class="text-lg md:text-xl text-white/80 mb-8 max-w-2xl mx-auto animate-fade-in-up" style="animation-delay: 0.1s">
-          Mewujudkan masa depan cerah bagi yatim dhuafa melalui pendidikan Al-Qur'an dan keterampilan teknologi terkini.
+
+        <p class="text-base sm:text-lg md:text-xl text-emerald-100/90 mb-8 max-w-2xl mx-auto leading-relaxed animate-fade-in-up" style="animation-delay: 0.1s">
+          Mewujudkan masa depan cerah bagi anak yatim & dhuafa di Bantul melalui pendidikan Tahfidz Al-Qur'an dan penguasaan teknologi digital terkini.
         </p>
+
         <div class="flex flex-col sm:flex-row items-center justify-center gap-4 max-w-md mx-auto sm:max-w-none px-4">
-          <Button href={DONASI_URL} variant="secondary" size="lg" class="w-full sm:w-auto">
+          <Button href={DONASI_URL} variant="secondary" size="lg" class="w-full sm:w-auto shadow-lg hover:shadow-xl">
             <Icon name="heart" size={18} />
-            Donasi Sekarang
+            Berdonasi Sekarang
           </Button>
-          <Button href="/program" variant="outline" size="lg" class="w-full sm:w-auto border-white text-white hover:bg-white hover:text-primary-dark">
+          <Button href="/program" variant="outline" size="lg" class="w-full sm:w-auto border-white/80 text-white hover:bg-white hover:text-primary-dark">
             Lihat Program Kami
             <Icon name="chevron-right" size={18} />
           </Button>
         </div>
+
+        <!-- Quick Badges -->
+        <div class="mt-12 pt-8 border-t border-white/15 grid grid-cols-2 sm:grid-cols-4 gap-4 text-left max-w-2xl mx-auto text-xs sm:text-sm">
+          <div class="flex items-center gap-2">
+            <Icon name="check" size={16} class="text-secondary shrink-0" />
+            <span>Legalitas Resmi Kemenkumham</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <Icon name="check" size={16} class="text-secondary shrink-0" />
+            <span>Program Tahfidz & IT</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <Icon name="check" size={16} class="text-secondary shrink-0" />
+            <span>Transparansi Laporan</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <Icon name="check" size={16} class="text-secondary shrink-0" />
+            <span>QRIS & Bank Autoconfirm</span>
+          </div>
+        </div>
       </div>
     </div>
-    <!-- Decorative wave -->
-    <div class="absolute bottom-0 left-0 right-0">
-      <svg viewBox="0 0 1440 60" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full">
-        <path d="M0 60V30C240 10 480 0 720 10C960 20 1200 40 1440 30V60H0Z" fill="white"/>
+
+    <!-- Decorative Wave -->
+    <div class="absolute bottom-0 left-0 right-0 z-10 pointer-events-none">
+      <svg viewBox="0 0 1440 48" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto text-white fill-current">
+        <path d="M0 48H1440V16C1200 40 960 0 720 16C480 32 240 8 0 24V48Z"></path>
       </svg>
     </div>
   </section>
@@ -53,250 +139,346 @@ const latestPosts = (await getCollection('berita'))
   <!-- Kebutuhan Mendesak -->
   <section class="py-16 md:py-20 bg-white">
     <div class="container-custom">
-      <div class="max-w-5xl mx-auto bg-gradient-to-br from-red-50 to-orange-50 rounded-2xl p-8 md:p-12 border border-red-100 shadow-sm animate-fade-in-up">
+      <div class="max-w-5xl mx-auto bg-gradient-to-br from-amber-50/80 via-white to-red-50/60 rounded-3xl p-6 sm:p-8 md:p-12 border border-amber-200/80 shadow-md animate-fade-in-up">
         <div class="flex flex-col md:flex-row gap-8 items-center">
-          <div class="flex-1">
-            <div class="inline-flex items-center gap-2 px-3 py-1 bg-red-100 text-red-700 rounded-full text-xs font-bold mb-4">
+          <div class="flex-1 space-y-4">
+            <div class="inline-flex items-center gap-2 px-3 py-1 bg-red-100 text-red-700 rounded-full text-xs font-bold">
               <Icon name="heart" size={14} />
               Kebutuhan Mendesak
             </div>
-            <h2 class="text-2xl md:text-3xl font-bold text-gray-900 mb-4">Pembangunan Asrama Anak Yatim</h2>
-            <p class="text-gray-700 mb-6 text-sm md:text-base leading-relaxed">Saat ini kami sangat membutuhkan dana sebesar <strong class="text-primary-dark text-lg">Rp 300.000.000</strong> untuk membangun asrama yang layak bagi puluhan anak yatim dan dhuafa. Asrama ini akan menjadi tempat mereka menghafal Al-Qur'an dan belajar IT.</p>
-            <div class="w-full bg-red-200/50 rounded-full h-4 mb-2 overflow-hidden">
-              <div class="bg-red-500 h-4 rounded-full relative" style="width: 15%">
-                <div class="absolute inset-0 bg-white/20 w-full animate-pulse"></div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-gray-900 leading-snug">
+              Pembangunan Asrama Santri Yatim & Dhuafa
+            </h2>
+            <p class="text-gray-700 text-sm md:text-base leading-relaxed">
+              Saat ini kami menggalang dana sebesar <strong class="text-primary-dark font-extrabold">Rp 300.000.000</strong> untuk memperluas fasilitas asrama yang layak, nyaman, dan higienis bagi puluhan santri yatim dhuafa di Bantul.
+            </p>
+
+            <!-- Progress Bar -->
+            <div class="space-y-2">
+              <div class="w-full bg-gray-200 rounded-full h-3.5 overflow-hidden">
+                <div class="bg-primary h-3.5 rounded-full relative" style="width: 25%">
+                  <div class="absolute inset-0 bg-white/20 animate-pulse"></div>
+                </div>
+              </div>
+              <div class="flex justify-between text-xs sm:text-sm text-gray-600 font-bold">
+                <span class="text-primary">Terkumpul: Rp 75.000.000</span>
+                <span>Target: Rp 300.000.000</span>
               </div>
             </div>
-            <div class="flex justify-between text-sm text-gray-600 font-medium mb-8">
-              <span>Terkumpul: Rp 45.000.000</span>
-              <span>Kebutuhan: Rp 300.000.000</span>
-            </div>
-            <Button href={DONASI_URL} variant="primary" size="lg" class="shadow-md hover:shadow-lg w-full sm:w-auto">Bantu Bangun Asrama Sekarang</Button>
-          </div>
-          <div class="w-full md:w-2/5 aspect-[4/3] bg-gray-200 rounded-xl overflow-hidden relative shadow-md">
-            <img src="/blog-placeholder-1.jpg" alt="Ilustrasi Asrama" class="w-full h-full object-cover" />
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- Tentang Kami Ringkas -->
-  <section class="py-16 md:py-20 bg-gray-50">
-    <div class="container-custom">
-      <div class="max-w-3xl mx-auto text-center animate-fade-in-up">
-        <SectionHeader
-          title="Tentang Kami"
-          subtitle="Yayasan Sadaqah Jariyah Dambaan Ummah adalah lembaga nirlaba yang berkedudukan di Bantul, DIY, dengan visi pemberdayaan umat melalui pengelolaan dana sosial yang transparan dan akuntabel."
-        />
-        <div class="max-w-md mx-auto sm:max-w-none">
-          <Button href="/tentang" variant="outline" size="md" class="w-full sm:w-auto hover:text-white">
-            Pelajari Lebih Lanjut
-            <Icon name="chevron-right" size={16} />
-          </Button>
+            <div class="pt-2">
+              <Button href={DONASI_URL} variant="primary" size="lg" class="w-full sm:w-auto shadow-md hover:shadow-lg">
+                <Icon name="heart" size={18} />
+                Bantu Bangun Asrama
+              </Button>
+            </div>
+          </div>
+
+          <!-- Featured Image -->
+          <div class="w-full md:w-5/12 aspect-[4/3] rounded-2xl overflow-hidden shadow-lg relative group">
+            <img
+              src="/images/kegiatan/syawalan/20260412_094406.jpg"
+              alt="Penggalangan Dana Pembangunan Asrama"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent flex items-end p-4">
+              <span class="text-white text-xs font-semibold bg-black/40 px-3 py-1 rounded-lg backdrop-blur-sm">
+                Foto: Acara Syawalan & Penggalangan Dana
+              </span>
+            </div>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
   <!-- Program Unggulan -->
-  <section class="py-16 md:py-20 bg-white">
+  <section class="py-16 md:py-20 bg-gray-50/70">
     <div class="container-custom">
-      <div class="animate-fade-in-up">
-        <SectionHeader
-          title="Program Unggulan"
-          subtitle="Empat bidang utama yang menjadi fokus yayasan dalam memberikan dampak nyata bagi masyarakat."
-        />
-      </div>
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto animate-fade-in-up" style="animation-delay: 0.1s">
-        <Card>
-          <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center mb-4">
-            <Icon name="cpu" size={24} class="text-primary" />
+      <SectionHeader
+        title="Program Unggulan Panti Sajadah"
+        subtitle="Empat bidang utama yang menjadi fokus yayasan dalam membina dan memberdayakan santri."
+      />
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+        <!-- Card 1: Pondok IT -->
+        <Card class="overflow-hidden hover:shadow-xl transition-all duration-300 flex flex-col justify-between group">
+          <div>
+            <div class="h-48 overflow-hidden relative -mx-6 -mt-6 mb-5">
+              <img
+                src="/images/kegiatan/bukber-sgm/20260314_174709.jpg"
+                alt="Pondok IT Digital"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+              <div class="absolute top-3 left-3">
+                <Badge variant="primary">Pondok IT</Badge>
+              </div>
+            </div>
+            <h3 class="text-xl font-bold text-gray-900 mb-2">Pondok IT & Digital Skills</h3>
+            <p class="text-sm text-gray-700 leading-relaxed mb-4">
+              Pelatihan programming, pembuatan website, desain grafis, dan literasi teknologi digital untuk kemandirian ekonomi santri.
+            </p>
           </div>
-          <h3 class="text-lg font-bold text-gray-900 mb-2">Pondok IT/Digital</h3>
-          <p class="text-sm text-gray-700 mb-4">
-            Kurikulum coding, desain grafis, dan digital marketing untuk kemandirian ekonomi anak asuh di era digital.
-          </p>
-          <a href="/program/pondok-it" class="inline-flex items-center gap-1 text-sm font-semibold text-primary hover:text-primary-light transition-colors">
-            Selengkapnya <Icon name="chevron-right" size={14} />
+          <a href="/program/pondok-it" class="inline-flex items-center gap-1.5 text-sm font-bold text-primary hover:text-primary-light transition-colors">
+            Selengkapnya <Icon name="chevron-right" size={16} />
           </a>
         </Card>
 
-        <Card>
-          <div class="w-12 h-12 bg-secondary/20 rounded-xl flex items-center justify-center mb-4">
-            <Icon name="book" size={24} class="text-secondary-dark" />
+        <!-- Card 2: Tahfidz -->
+        <Card class="overflow-hidden hover:shadow-xl transition-all duration-300 flex flex-col justify-between group">
+          <div>
+            <div class="h-48 overflow-hidden relative -mx-6 -mt-6 mb-5">
+              <img
+                src="/images/kegiatan/santunan-juni/20260614_100647.jpg"
+                alt="Program Tahfidz Al-Qur'an"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+              <div class="absolute top-3 left-3">
+                <Badge variant="secondary">Tahfidz Qur'an</Badge>
+              </div>
+            </div>
+            <h3 class="text-xl font-bold text-gray-900 mb-2">Tahfidz Al-Qur'an</h3>
+            <p class="text-sm text-gray-700 leading-relaxed mb-4">
+              Program intensif bimbingan hafalan Al-Qur'an dengan metode tajwid modern dan pendampingan ustadz berpengalaman.
+            </p>
           </div>
-          <h3 class="text-lg font-bold text-gray-900 mb-2">Tahfidz Al-Qur'an</h3>
-          <p class="text-sm text-gray-700 mb-4">
-            Program hafalan Al-Qur'an dengan metode modern dan pembimbingan ustadz/ustadzah yang berkompeten.
-          </p>
-          <a href="/program/tahfidz" class="inline-flex items-center gap-1 text-sm font-semibold text-primary hover:text-primary-light transition-colors">
-            Selengkapnya <Icon name="chevron-right" size={14} />
+          <a href="/program/tahfidz" class="inline-flex items-center gap-1.5 text-sm font-bold text-primary hover:text-primary-light transition-colors">
+            Selengkapnya <Icon name="chevron-right" size={16} />
           </a>
         </Card>
 
-        <Card>
-          <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center mb-4">
-            <Icon name="users" size={24} class="text-primary" />
+        <!-- Card 3: Pembinaan Karakter -->
+        <Card class="overflow-hidden hover:shadow-xl transition-all duration-300 flex flex-col justify-between group">
+          <div>
+            <div class="h-48 overflow-hidden relative -mx-6 -mt-6 mb-5">
+              <img
+                src="/images/kegiatan/bukber-uny/20260308_154054.jpg"
+                alt="Pembinaan Karakter Santri"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+              <div class="absolute top-3 left-3">
+                <Badge variant="success">Karakter & Mentoring</Badge>
+              </div>
+            </div>
+            <h3 class="text-xl font-bold text-gray-900 mb-2">Pembinaan Karakter</h3>
+            <p class="text-sm text-gray-700 leading-relaxed mb-4">
+              Mentoring kepemimpinan, etikaislami, kebersamaan, dan pembentukan karakter akhlakul karimah yang mandiri.
+            </p>
           </div>
-          <h3 class="text-lg font-bold text-gray-900 mb-2">Pembinaan Karakter</h3>
-          <p class="text-sm text-gray-700 mb-4">
-            Pengembangan soft skills, kepemimpinan, etika, dan keterampilan hidup mandiri bagi anak asuh.
-          </p>
-          <a href="/program/karakter" class="inline-flex items-center gap-1 text-sm font-semibold text-primary hover:text-primary-light transition-colors">
-            Selengkapnya <Icon name="chevron-right" size={14} />
+          <a href="/program/karakter" class="inline-flex items-center gap-1.5 text-sm font-bold text-primary hover:text-primary-light transition-colors">
+            Selengkapnya <Icon name="chevron-right" size={16} />
           </a>
         </Card>
       </div>
     </div>
   </section>
 
-  <!-- Galeri Kegiatan -->
-  <section class="py-16 md:py-20 bg-gray-50">
+  <!-- Galeri Dokumentasi Kegiatan Panti (Interactive Gallery) -->
+  <section class="py-16 md:py-20 bg-white">
     <div class="container-custom">
-      <div class="animate-fade-in-up">
-        <SectionHeader
-          title="Galeri Kegiatan"
-          subtitle="Momen kebersamaan dan aktivitas positif anak-anak asuh Yayasan Panti Sajadah."
-        />
+      <SectionHeader
+        title="Dokumentasi Kegiatan Panti"
+        subtitle="Potret keceriaan, ibadah, dan kebersamaan santri binaan Yayasan Panti Sajadah."
+      />
+
+      <!-- Category Filter Tabs -->
+      <div class="flex flex-wrap items-center justify-center gap-2 mb-8">
+        <button class="gallery-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-primary text-white transition-all cursor-pointer" data-filter="all">
+          Semua Kegiatan
+        </button>
+        <button class="gallery-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-gray-100 text-gray-700 hover:bg-gray-200 transition-all cursor-pointer" data-filter="santunan">
+          Santunan Yatim
+        </button>
+        <button class="gallery-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-gray-100 text-gray-700 hover:bg-gray-200 transition-all cursor-pointer" data-filter="silaturahmi">
+          Bukber & Silaturahmi
+        </button>
+        <button class="gallery-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-gray-100 text-gray-700 hover:bg-gray-200 transition-all cursor-pointer" data-filter="qurban">
+          Ibadah Qurban
+        </button>
+        <button class="gallery-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-gray-100 text-gray-700 hover:bg-gray-200 transition-all cursor-pointer" data-filter="donasi">
+          Penggalangan Dana
+        </button>
       </div>
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 animate-fade-in-up" style="animation-delay: 0.1s">
-        <img src="/blog-placeholder-1.jpg" alt="Kegiatan Tahfidz" class="w-full aspect-square object-cover rounded-xl shadow-sm hover:scale-105 transition-transform duration-300 cursor-pointer" />
-        <img src="/blog-placeholder-2.jpg" alt="Kegiatan IT" class="w-full aspect-square object-cover rounded-xl shadow-sm hover:scale-105 transition-transform duration-300 cursor-pointer" />
-        <img src="/blog-placeholder-3.jpg" alt="Kegiatan Karakter" class="w-full aspect-square object-cover rounded-xl shadow-sm hover:scale-105 transition-transform duration-300 cursor-pointer" />
-        <img src="/blog-placeholder-1.jpg" alt="Kegiatan Bersama" class="w-full aspect-square object-cover rounded-xl shadow-sm hover:scale-105 transition-transform duration-300 cursor-pointer" />
+
+      <!-- Responsive Image Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 max-w-6xl mx-auto">
+        {galleryItems.map((item) => (
+          <div
+            class="gallery-item group relative aspect-[4/3] rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 cursor-pointer bg-gray-100"
+            data-category={item.category}
+            data-src={item.src}
+            data-title={item.title}
+          >
+            <img
+              src={item.src}
+              alt={item.title}
+              loading="lazy"
+              class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-between p-4">
+              <span class="self-start text-[10px] uppercase font-bold text-white bg-primary px-2.5 py-1 rounded-md">
+                {item.badge}
+              </span>
+              <div>
+                <h4 class="text-white font-bold text-sm leading-snug">{item.title}</h4>
+                <p class="text-emerald-200 text-xs flex items-center gap-1 mt-1">
+                  <Icon name="check" size={12} /> Klik untuk perbesar
+                </p>
+              </div>
+            </div>
+          </div>
+        ))}
       </div>
     </div>
   </section>
 
   <!-- Statistik Dampak -->
-  <section class="py-16 md:py-20 bg-primary text-white">
-    <div class="container-custom">
+  <section class="py-16 md:py-20 bg-primary-dark text-white relative overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-r from-primary-dark via-primary to-primary-dark opacity-90"></div>
+    <div class="relative container-custom z-10">
       <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
-        <div>
-          <div class="text-3xl md:text-4xl font-extrabold mb-1">2025</div>
-          <div class="text-sm text-emerald-100">Tahun Berdiri</div>
+        <div class="p-4 bg-white/5 rounded-2xl border border-white/10 backdrop-blur-sm">
+          <div class="text-3xl md:text-5xl font-extrabold text-secondary mb-1">2025</div>
+          <div class="text-xs md:text-sm text-emerald-100 font-semibold">Tahun Berdiri Legalitas</div>
         </div>
-        <div>
-          <div class="text-3xl md:text-4xl font-extrabold mb-1">4</div>
-          <div class="text-sm text-emerald-100">Program Utama</div>
+        <div class="p-4 bg-white/5 rounded-2xl border border-white/10 backdrop-blur-sm">
+          <div class="text-3xl md:text-5xl font-extrabold text-white mb-1">50+</div>
+          <div class="text-xs md:text-sm text-emerald-100 font-semibold">Santri Yatim & Dhuafa</div>
         </div>
-        <div>
-          <div class="text-3xl md:text-4xl font-extrabold mb-1">3</div>
-          <div class="text-sm text-emerald-100">Bidang Misi</div>
+        <div class="p-4 bg-white/5 rounded-2xl border border-white/10 backdrop-blur-sm">
+          <div class="text-3xl md:text-5xl font-extrabold text-secondary mb-1">4</div>
+          <div class="text-xs md:text-sm text-emerald-100 font-semibold">Program Utama Panti</div>
         </div>
-        <div>
-          <div class="text-3xl md:text-4xl font-extrabold mb-1">100%</div>
-          <div class="text-sm text-emerald-100">Transparan</div>
+        <div class="p-4 bg-white/5 rounded-2xl border border-white/10 backdrop-blur-sm">
+          <div class="text-3xl md:text-5xl font-extrabold text-white mb-1">100%</div>
+          <div class="text-xs md:text-sm text-emerald-100 font-semibold">Akuntabel & Transparan</div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Apa Kata Mereka -->
-  <section class="py-16 md:py-20 bg-white">
+  <!-- Berita & Artikel Terbaru -->
+  <section class="py-16 md:py-20 bg-gray-50/70">
     <div class="container-custom">
-      <div class="animate-fade-in-up">
-        <SectionHeader
-          title="Apa Kata Mereka"
-          subtitle="Testimoni dan dukungan dari para donatur serta mitra kebaikan."
-        />
-      </div>
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 animate-fade-in-up" style="animation-delay: 0.1s">
-        <Card class="bg-gray-50 border-none shadow-none">
-          <div class="flex items-center gap-1 text-secondary mb-4">
-            <Icon name="star" size={16} /><Icon name="star" size={16} /><Icon name="star" size={16} /><Icon name="star" size={16} /><Icon name="star" size={16} />
-          </div>
-          <p class="text-sm text-gray-700 italic mb-4">"Alhamdulillah, sangat bersyukur bisa ikut berkontribusi dalam program Pondok IT. Anak-anaknya semangat belajar dan pengelolaannya sangat transparan."</p>
-          <div class="font-bold text-gray-900 text-sm">- Bpk. Ahmad, Donatur</div>
-        </Card>
-        <Card class="bg-gray-50 border-none shadow-none">
-          <div class="flex items-center gap-1 text-secondary mb-4">
-            <Icon name="star" size={16} /><Icon name="star" size={16} /><Icon name="star" size={16} /><Icon name="star" size={16} /><Icon name="star" size={16} />
-          </div>
-          <p class="text-sm text-gray-700 italic mb-4">"Program tahfidznya luar biasa. Ustadz pembimbingnya telaten dan anak-anak tidak merasa terbebani saat menghafal. Semoga menjadi ladang amal jariyah."</p>
-          <div class="font-bold text-gray-900 text-sm">- Ibu Siti, Orang Tua Asuh</div>
-        </Card>
-        <Card class="bg-gray-50 border-none shadow-none">
-          <div class="flex items-center gap-1 text-secondary mb-4">
-            <Icon name="star" size={16} /><Icon name="star" size={16} /><Icon name="star" size={16} /><Icon name="star" size={16} /><Icon name="star" size={16} />
-          </div>
-          <p class="text-sm text-gray-700 italic mb-4">"Yayasan yang amanah. Laporan keuangan selalu update dan kegiatannya benar-benar memberdayakan anak yatim dhuafa."</p>
-          <div class="font-bold text-gray-900 text-sm">- Budi Setiawan, Relawan</div>
-        </Card>
-      </div>
-    </div>
-  </section>
+      <SectionHeader
+        title="Berita & Kegiatan Terbaru"
+        subtitle="Kabar aktivitas dan informasi perkembangan Panti Asuhan Sajadah."
+      />
 
-  <!-- Berita Terkini -->
-  {latestPosts.length > 0 && (
-    <section class="py-16 md:py-20 bg-gray-50">
-      <div class="container-custom">
-        <div class="animate-fade-in-up">
-          <SectionHeader
-            title="Berita Terkini"
-            subtitle="Kabar terbaru dari kegiatan dan program Yayasan Panti Sajadah."
-          />
-        </div>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto animate-fade-in-up" style="animation-delay: 0.1s">
-          {latestPosts.map((post) => (
-            <a href={`/berita/${post.id}`} class="group">
-              <Card>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto mb-10">
+        {latestPosts.map((post) => (
+          <Card class="overflow-hidden hover:shadow-xl transition-all duration-300 flex flex-col justify-between group">
+            <div>
+              <div class="h-48 overflow-hidden relative -mx-6 -mt-6 mb-4 bg-gray-100">
                 {post.data.heroImage && (
-                  <div class="aspect-video rounded-lg overflow-hidden mb-4 bg-gray-100">
-                    <img
-                      src={post.data.heroImage}
-                      alt={post.data.title}
-                      class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                    />
-                  </div>
+                  <img
+                    src={post.data.heroImage.src || post.data.heroImage}
+                    alt={post.data.title}
+                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
                 )}
-                <div class="flex items-center gap-2 mb-2">
-                  <FormattedDate date={post.data.pubDate} />
-                  {post.data.category && <Badge variant="primary">{post.data.category}</Badge>}
+                <div class="absolute top-3 left-3">
+                  <Badge variant="primary">{post.data.category || 'Kegiatan'}</Badge>
                 </div>
-                <h3 class="text-lg font-bold text-gray-900 group-hover:text-primary transition-colors mb-2">{post.data.title}</h3>
-                <p class="text-sm text-gray-700 line-clamp-2">{post.data.description}</p>
-              </Card>
+              </div>
+              <div class="text-xs text-gray-500 mb-2 flex items-center gap-1 font-medium">
+                <FormattedDate date={post.data.pubDate} />
+              </div>
+              <h3 class="text-lg font-bold text-gray-900 mb-2 leading-snug line-clamp-2 group-hover:text-primary transition-colors">
+                <a href={`/berita/${post.id}`}>{post.data.title}</a>
+              </h3>
+              <p class="text-xs text-gray-600 line-clamp-3 leading-relaxed mb-4">
+                {post.data.description}
+              </p>
+            </div>
+            <a
+              href={`/berita/${post.id}`}
+              class="inline-flex items-center gap-1 text-xs font-bold text-primary hover:text-primary-light transition-colors"
+            >
+              Baca Selengkapnya <Icon name="chevron-right" size={14} />
             </a>
-          ))}
-        </div>
-        <div class="text-center mt-8 max-w-md mx-auto sm:max-w-none">
-          <Button href="/berita" variant="outline" size="md" class="w-full sm:w-auto hover:text-white">
-            Lihat Semua Berita
-            <Icon name="chevron-right" size={16} />
-          </Button>
-        </div>
+          </Card>
+        ))}
       </div>
-    </section>
-  )}
 
-  <!-- CTA Donasi -->
-  <section class="py-16 md:py-20 bg-gray-50">
-    <div class="container-custom">
-      <div class="relative overflow-hidden bg-gradient-to-br from-primary-dark via-primary to-primary-dark rounded-2xl p-8 md:p-12 text-center border border-white/10 shadow-xl">
-        <!-- Subtle decorative ambient glows -->
-        <div class="absolute -top-24 -left-24 w-48 h-48 bg-secondary/10 rounded-full blur-3xl"></div>
-        <div class="absolute -bottom-24 -right-24 w-48 h-48 bg-primary-light/15 rounded-full blur-3xl"></div>
-
-        <div class="relative z-10 max-w-3xl mx-auto">
-          <SectionHeader
-            title="Dukung Mereka"
-            subtitle="Setiap donasi Anda adalah investasi untuk masa depan generasi Qur'ani yang mandiri dan berkompeten."
-            light={true}
-          />
-          <div class="flex flex-col sm:flex-row items-center justify-center gap-4 max-w-md mx-auto sm:max-w-none">
-            <Button href={DONASI_URL} variant="secondary" size="lg" class="w-full sm:w-auto">
-               <Icon name="heart" size={18} />
-               Donasi Sekarang
-            </Button>
-            <Button href="/transparansi" variant="outline" size="lg" class="w-full sm:w-auto border-white text-white hover:bg-white hover:text-primary-dark">
-              Lihat Laporan Keuangan
-              <Icon name="external-link" size={16} />
-            </Button>
-          </div>
-        </div>
+      <div class="text-center">
+        <Button href="/berita" variant="outline" size="md" class="hover:text-white">
+          Lihat Semua Berita
+          <Icon name="chevron-right" size={16} />
+        </Button>
       </div>
     </div>
   </section>
+
+  <!-- Lightbox Modal untuk Perbesar Gambar -->
+  <div id="lightbox-modal" class="fixed inset-0 z-50 bg-black/90 hidden items-center justify-center p-4 backdrop-blur-md transition-all">
+    <div class="relative max-w-4xl w-full">
+      <button id="close-lightbox" class="absolute -top-12 right-0 text-white hover:text-secondary font-bold text-2xl p-2 cursor-pointer">
+        ✕ Tutup
+      </button>
+      <img id="lightbox-img" src="" alt="Detail Gambar" class="w-full max-h-[80vh] object-contain rounded-2xl shadow-2xl" />
+      <p id="lightbox-title" class="text-center text-white text-base font-bold mt-4"></p>
+    </div>
+  </div>
+
+  <!-- Client JavaScript untuk Filter Gallery & Lightbox -->
+  <script is:inline>
+    document.addEventListener('DOMContentLoaded', () => {
+      const filterBtns = document.querySelectorAll('.gallery-filter-btn');
+      const galleryItems = document.querySelectorAll('.gallery-item');
+      const lightboxModal = document.getElementById('lightbox-modal');
+      const lightboxImg = document.getElementById('lightbox-img');
+      const lightboxTitle = document.getElementById('lightbox-title');
+      const closeLightbox = document.getElementById('close-lightbox');
+
+      // Filter Logic
+      filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          filterBtns.forEach((b) => {
+            b.classList.remove('bg-primary', 'text-white');
+            b.classList.add('bg-gray-100', 'text-gray-700');
+          });
+          btn.classList.remove('bg-gray-100', 'text-gray-700');
+          btn.classList.add('bg-primary', 'text-white');
+
+          const filter = btn.dataset.filter;
+          galleryItems.forEach((item) => {
+            if (filter === 'all' || item.dataset.category === filter) {
+              item.style.display = 'block';
+            } else {
+              item.style.display = 'none';
+            }
+          });
+        });
+      });
+
+      // Lightbox Logic
+      galleryItems.forEach((item) => {
+        item.addEventListener('click', () => {
+          const src = item.dataset.src;
+          const title = item.dataset.title;
+          if (lightboxImg && lightboxModal && lightboxTitle) {
+            lightboxImg.src = src;
+            lightboxTitle.textContent = title || '';
+            lightboxModal.classList.remove('hidden');
+            lightboxModal.classList.add('flex');
+          }
+        });
+      });
+
+      if (closeLightbox && lightboxModal) {
+        closeLightbox.addEventListener('click', () => {
+          lightboxModal.classList.add('hidden');
+          lightboxModal.classList.remove('flex');
+        });
+
+        lightboxModal.addEventListener('click', (e) => {
+          if (e.target === lightboxModal) {
+            lightboxModal.classList.add('hidden');
+            lightboxModal.classList.remove('flex');
+          }
+        });
+      }
+    });
+  </script>
 </BaseLayout>

@@ -3,14 +3,14 @@
   "name": "pantisajadah",
   "compatibility_date": "2026-08-14",
   "assets": {
-    "directory": "./dist",
-    "binding": "STATIC_ASSETS"
+    "directory": "./dist/client",
+    "binding": "CF_PAGES_ASSETS"
   },
   "d1_databases": [
     {
       "binding": "DB",
       "database_name": "pantisajadah-db",
-      "database_id": "pantisajadah-db-id"
+      "database_id": "69179467-ce2f-4242-b6cb-7945df8ba840"
     }
   ]
 }

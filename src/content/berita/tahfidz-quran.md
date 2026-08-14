@@ -2,7 +2,7 @@
 title: 'Program Tahfidz: Mencetak Generasi Penjaga Al-Qur''an'
 description: 'Laporan kegiatan program tahfidz Al-Qur''an Panti Sajadah bulan ini. Menjaga generasi yang berakhlak mulia dan dekat dengan tuntunan agama.'
 pubDate: '2026-05-15'
-heroImage: '../../assets/blog-placeholder-3.jpg'
+heroImage: '../../assets/kegiatan/santunan-juni/20260614_100647.jpg'
 author: 'Admin'
 category: 'Kegiatan'
 ---

@@ -10,7 +10,7 @@ const berita = defineCollection({
 			description: z.string(),
 			pubDate: z.coerce.date(),
 			updatedDate: z.coerce.date().optional(),
-			heroImage: z.optional(image()),
+			heroImage: image().optional(),
 			category: z.string().optional().default('kegiatan'),
 			author: z.string().optional().default('Tim Media Panti Sajadah'),
 		}),

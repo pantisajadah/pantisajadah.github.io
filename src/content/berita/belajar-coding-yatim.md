@@ -2,7 +2,7 @@
 title: 'Pondok IT: Membekali Anak Asuh dengan Keterampilan Digital'
 description: 'Program rutin Pondok IT Yayasan Sajadah untuk mencetak generasi yatim dan dhuafa yang tidak hanya melek teknologi, tetapi siap mandiri secara ekonomi.'
 pubDate: '2026-06-25'
-heroImage: '../../assets/blog-placeholder-2.jpg'
+heroImage: '../../assets/kegiatan/bukber-sgm/20260314_174709.jpg'
 author: 'Admin'
 category: 'Pendidikan'
 ---
