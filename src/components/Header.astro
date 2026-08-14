@@ -9,9 +9,14 @@ const currentPath = Astro.url.pathname;
   <nav class="container-custom flex items-center justify-between h-16 md:h-20">
     <!-- Logo -->
     <a href="/" class="flex items-center gap-3 group">
-      <div class="w-10 h-10 md:w-12 md:h-12 bg-primary rounded-xl flex items-center justify-center text-white font-bold text-lg md:text-xl shadow-md group-hover:shadow-lg transition-shadow">
-        S
-      </div>
+      <img
+        src="/logo.png"
+        alt="Logo Panti Sajadah"
+        width={48}
+        height={48}
+        class="w-10 h-10 md:w-12 md:h-12 rounded-xl object-contain shadow-md group-hover:shadow-lg transition-shadow"
+        loading="eager"
+      />
       <div class="hidden sm:block">
         <div class="font-bold text-gray-900 text-sm md:text-base leading-tight">Panti Sajadah</div>
         <div class="text-xs text-gray-500 leading-tight">Technopreneur Qur'ani</div>
